@@ -1,0 +1,89 @@
+# Chapter 1 art pass — the Workshop, the case, and Mara
+
+**Written:** 2026-11-27
+**Status:** plan and blockout, not final art
+**Answers:** what has to be built, at what size, in what order, and what can wait
+
+## The one rule
+
+**Scale first, decoration second.** A room at the right size reads as a room even when everything in it is a grey box; a beautifully textured room at the wrong size never does. So the first pass is a blockout with real dimensions, and nothing gets
+modelled until those dimensions stop changing.
+
+## What the player must be able to believe
+
+1. The bench is at hip height and the case on it is the size of a real computer.
+2. There is a room around the player: floor, walls, a ceiling height that does not feel like a lift.
+3. Something in the room is a computer: a case with a side panel, a monitor, a keyboard.
+4. Mara is present enough that the room is not empty while she talks.
+
+## Dimensions
+
+Every number is metres, and the bench is deliberately the one already in the scene — moving it moves the trigger volume, the prompt, and the player's start.
+
+| Object | Size | Position | Notes |
+|---|---|---|---|
+| Room floor | 8 × 8 | `(0, 0, 0)` | The existing `Floor` plane stays |
+| Walls | 8 m wide, 3 m high, 0.1 thick | around the floor | Four walls, one with a doorway gap |
+| Ceiling | 8 × 8 | `y = 3` | Optional; helps light behave |
+| Bench top | 1.8 × 0.1 × 0.8 | `(0, 0.95, 2)` | Close to the current `(0, 1, 2)`; the 5 cm change is invisible and keeps the top at 1.0 |
+| Bench legs | 0.06 × 0.9 × 0.06 | four | Under the corners |
+| Case | 0.45 h × 0.20 w × 0.45 d | `(0, 1.23, 2)` | Mid-tower, standing on the bench, side panel facing the player |
+| Monitor | 0.55 × 0.33 panel | `(0, 1.35, 2.55)` | On a 0.12 stand, tilted slightly |
+| Keyboard | 0.44 × 0.02 × 0.14 | `(0, 1.01, 1.55)` | Front edge of the bench |
+| Mouse | 0.06 × 0.03 × 0.10 | `(0.3, 1.01, 1.55)` | |
+| Mara | 1.7 tall | `(-1.1, 0, 0.9)` | Facing the bench, left of the player |
+
+Player eye height stays **1.6 m**. If that number changes, everything reads wrong: the bench becomes a table or a wall.
+
+## Colours
+
+The web layer's palette is the guide, because the browser window covers the screen and the two must not fight:
+
+| Surface | Colour | Why |
+|---|---|---|
+| Floor | `#2a2f36` worn concrete | Dark enough that the bench and case stand out |
+| Walls | `#1b2027` | Slightly darker than the floor, so the room has depth |
+| Bench | `#3a3f46` steel, top `#4a5158` | Cool grey, not wood: this is a workshop, not a kitchen |
+| Case | `#20252b` with a `#0d1a2b` panel | Matches the simulated desktop's background |
+| Accents | `#ffd166` on indicators only | The focus colour, used sparingly |
+
+No colour carries meaning on its own — that rule applies to the world too, so any indicator light in the room is duplicated in the page.
+
+## Lighting
+
+1. **Key**: one directional light, 45° down, slightly warm (`#fff4e0`), shadows on.
+2. **Fill**: one point light over the bench, cool and dim, so the case is readable from the player's side.
+3. **Ambient**: a low flat ambient, not black — an unlit corner in a learning game reads as a bug.
+
+Reduced-motion players get nothing extra: lighting does not animate.
+
+## Mara
+
+She is a **placeholder figure in this pass**: a capsule, 1.7 m, at `(-1.1, 0, 0.9)`, in a neutral colour, with a name plate in text above her. No dialogue is attached to her in the world — her lines stay in the page, which is where a screen reader can read them.
+
+What the real Mara needs, when someone can model her: a human silhouette at 1.7 m, a head that reads as looking at the player, and no animation beyond standing and turning. A spoken-line indicator in the world is **not** needed, because her lines are already text in the page.
+
+## Order of work
+
+1. **Blockout** — `unity/Editor/WorkshopBlockout.cs`, one menu item, real dimensions, flat materials. Done when the room reads correctly from the player's eye.
+2. **Materials** — a proper concrete, steel and case material; no textures needed beyond a roughness map.
+3. **Props** — the case's side panel, cables on the bench, a tool tray. These are what make it a workshop.
+4. **Mara** — placeholder capsule now; a modelled figure when there is one.
+5. **Lighting** — the three lights above, then a post-process volume to match the page's contrast.
+
+## Where art comes from
+
+| Route | Good for | Cost | Caution |
+|---|---|---|---|
+| Unity Asset Store | props, materials | free and paid | check the licence allows commercial use |
+| Kenney, Poly Haven | props, textures, HDRIs | free, CC0 | CC0 is the safest licence to ship |
+| Blender | the case, the bench, Mara | free, your time | a case is boxes; a person is not |
+| Primitives + materials | the blockout, and a shippable greybox | free, now | reads as a test, not a game |
+
+**Rule:** every asset gets its licence and source written into `docs/art-pass.md`'s asset table when it is added, before it goes in the scene. An unlicensed asset found later is a rework.
+
+## What this pass does not do
+
+- It does not make the room final. It makes it *correct*.
+- It does not touch the pages, the lesson, or the rebuild.
+- It does not add sound.

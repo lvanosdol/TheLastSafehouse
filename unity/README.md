@@ -8,6 +8,7 @@ The Unity project itself (`SafehouseSpike`) is **not** in this repository: `Libr
 | `Scripts/PlayerMove.cs` | First-person walking on the new Input System: WASD, mouse look, arrow keys for turning, Escape releases the pointer. |
 | `Scripts/BenchInteraction.cs` | The bench trigger: shows a prompt while the player is close, opens `lesson-1.html` on **E** (a page name or a URL), and logs what it found and when the player is at the bench. It does not pause walking: Unity receives no keystrokes while the browser has focus, and gating a pause on spotting the window close stranded two playtests. |
 | `Archive/LoadPrototypePage.cs` | The old loader for the UnityWebBrowser surface. **Do not copy it into a project without that package** — it will not compile. See `Archive/README.md`. |
+| `Editor/WorkshopBlockout.cs` | Editor-only. **Safehouse → Build the Workshop blockout** creates the room, bench legs, case, monitor, peripherals, Mara's placeholder and two lights at the sizes in `docs/art-pass.md`. Copy it into `Assets/Editor/`, not `Assets/Scripts/` — a folder named `Editor` is what keeps it out of the build |
 | `sync-prototype.sh` | Copies `prototype/standalone.html` into the Unity project's `Assets/StreamingAssets/` |
 
 ## Use

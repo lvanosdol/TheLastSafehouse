@@ -1,0 +1,196 @@
+// Builds the Workshop as a blockout: a room at real size, a bench, a case, a
+// monitor and a placeholder for Mara, all placed from the dimensions in
+// docs/art-pass.md.
+//
+// Why a menu item rather than hand-placing thirty primitives: the numbers are
+// the design, and typing them once in code means they can be checked, argued
+// with and rebuilt. Scale is the thing that makes a room read as a room, so it
+// is the one thing that should not depend on dragging things carefully.
+//
+// Editor-only. It creates geometry; it does not delete anything already in the
+// scene, so the Floor, Bench, Player and trigger you already have are left
+// alone.
+
+using UnityEngine;
+using UnityEditor;
+
+namespace Safehouse.Workshop.EditorTools
+{
+    public static class WorkshopBlockout
+    {
+        private const string RootName = "Workshop (blockout)";
+
+        private static readonly Color Floor = Hex("2a2f36");
+        private static readonly Color Wall = Hex("1b2027");
+        private static readonly Color Ceiling = Hex("141920");
+        private static readonly Color Bench = Hex("3a3f46");
+        private static readonly Color Case = Hex("20252b");
+        private static readonly Color CasePanel = Hex("0d1a2b");
+        private static readonly Color Screen = Hex("101d30");
+        private static readonly Color Metal = Hex("4a5158");
+        private static readonly Color Mara = Hex("b8c6da");
+
+        [MenuItem("Safehouse/Build the Workshop blockout")]
+        public static void Build()
+        {
+            if (GameObject.Find(RootName) != null)
+            {
+                Debug.LogWarning("[WorkshopBlockout] A blockout already exists. Delete it first if you want a fresh one.");
+                return;
+            }
+
+            var root = new GameObject(RootName);
+
+            BuildRoom(root.transform);
+            BuildBench(root.transform);
+            BuildCase(root.transform);
+            BuildMonitor(root.transform);
+            BuildPeripherals(root.transform);
+            BuildMara(root.transform);
+            BuildLights(root.transform);
+
+            Debug.Log("[WorkshopBlockout] Built the Workshop at real scale. The bench top sits at y = 1.0, " +
+                      "the player's eye at 1.6, and the case is a 45 cm mid-tower.");
+        }
+
+        private static void BuildRoom(Transform root)
+        {
+            // 8 x 8, walls 3 high, one gap for a doorway on the -X wall.
+            Box(root, "Wall North", new Vector3(0f, 1.5f, 4f), new Vector3(8f, 3f, 0.1f), Wall);
+            Box(root, "Wall South", new Vector3(0f, 1.5f, -4f), new Vector3(8f, 3f, 0.1f), Wall);
+            Box(root, "Wall East", new Vector3(4f, 1.5f, 0f), new Vector3(0.1f, 3f, 8f), Wall);
+
+            // Two pieces on the west, leaving a 1.1 m doorway at z = 1.5.
+            Box(root, "Wall West A", new Vector3(-4f, 1.5f, -1.95f), new Vector3(0.1f, 3f, 4.1f), Wall);
+            Box(root, "Wall West B", new Vector3(-4f, 1.5f, 3.15f), new Vector3(0.1f, 3f, 1.7f), Wall);
+
+            Box(root, "Ceiling", new Vector3(0f, 3f, 0f), new Vector3(8f, 0.1f, 8f), Ceiling);
+
+            // The floor plane already in the scene stays; this is only a skirt for
+            // the blockout if someone builds it in an empty scene.
+            if (GameObject.Find("Floor") == null)
+                Box(root, "Floor", new Vector3(0f, -0.05f, 0f), new Vector3(8f, 0.1f, 8f), Floor);
+        }
+
+        private static void BuildBench(Transform root)
+        {
+            // The existing Bench top is kept: moving it moves the trigger, the
+            // prompt and the player's start.
+            var legHeight = 0.9f;
+            var xs = new[] { -0.82f, 0.82f };
+            var zs = new[] { 1.66f, 2.34f };
+
+            foreach (var x in xs)
+            {
+                foreach (var z in zs)
+                {
+                    Box(root, "Bench Leg", new Vector3(x, legHeight / 2f, z),
+                        new Vector3(0.06f, legHeight, 0.06f), Metal);
+                }
+            }
+
+            Box(root, "Bench Apron", new Vector3(0f, 0.88f, 2f), new Vector3(1.7f, 0.06f, 0.74f), Bench);
+        }
+
+        private static void BuildCase(Transform root)
+        {
+            // Bottom of the case sits on the bench top, which is at 1.05 in this scene.
+            var centre = new Vector3(0f, 1.28f, 2f);
+
+            Box(root, "Case Shell", centre, new Vector3(0.2f, 0.45f, 0.45f), Case);
+            Box(root, "Case Side Panel", centre + new Vector3(-0.105f, 0f, 0f),
+                new Vector3(0.01f, 0.42f, 0.42f), CasePanel);
+
+            // A power button, at the height a real one sits.
+            Box(root, "Case Power Button", centre + new Vector3(0f, 0.19f, 0.2f),
+                new Vector3(0.025f, 0.01f, 0.025f), Metal);
+        }
+
+        private static void BuildMonitor(Transform root)
+        {
+            Box(root, "Monitor Stand", new Vector3(0f, 1.04f, 2.55f), new Vector3(0.16f, 0.08f, 0.14f), Metal);
+            Box(root, "Monitor Stem", new Vector3(0f, 1.16f, 2.55f), new Vector3(0.05f, 0.2f, 0.05f), Metal);
+            Box(root, "Monitor", new Vector3(0f, 1.35f, 2.55f), new Vector3(0.55f, 0.33f, 0.03f), Screen);
+        }
+
+        private static void BuildPeripherals(Transform root)
+        {
+            Box(root, "Keyboard", new Vector3(0f, 1.01f, 1.55f), new Vector3(0.44f, 0.02f, 0.14f), Metal);
+            Box(root, "Mouse", new Vector3(0.3f, 1.02f, 1.55f), new Vector3(0.06f, 0.03f, 0.1f), Metal);
+        }
+
+        private static void BuildMara(Transform root)
+        {
+            // A placeholder with her name on it, not a character. Her lines stay in
+            // the page, where a screen reader can read them.
+            var mara = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            mara.name = "Mara (placeholder)";
+            mara.transform.SetParent(root, false);
+            mara.transform.localPosition = new Vector3(-1.1f, 0.85f, 0.9f);
+            mara.transform.localScale = new Vector3(0.45f, 0.85f, 0.45f);
+            Paint(mara, Mara);
+        }
+
+        private static void BuildLights(Transform root)
+        {
+            var key = new GameObject("Key Light");
+            key.transform.SetParent(root, false);
+            key.transform.localPosition = new Vector3(1.5f, 2.6f, 0.5f);
+            key.transform.localRotation = Quaternion.Euler(45f, -35f, 0f);
+
+            var keyLight = key.AddComponent<Light>();
+            keyLight.type = LightType.Directional;
+            keyLight.intensity = 1.1f;
+            keyLight.color = Hex("fff4e0");
+            keyLight.shadows = LightShadows.Soft;
+
+            var fill = new GameObject("Bench Fill Light");
+            fill.transform.SetParent(root, false);
+            fill.transform.localPosition = new Vector3(0f, 2.2f, 1.6f);
+
+            var fillLight = fill.AddComponent<Light>();
+            fillLight.type = LightType.Point;
+            fillLight.intensity = 1.4f;
+            fillLight.range = 4f;
+            fillLight.color = Hex("cfd8e8");
+        }
+
+        private static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
+        {
+            var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            box.name = name;
+            box.transform.SetParent(parent, false);
+            box.transform.localPosition = position;
+            box.transform.localScale = scale;
+            Paint(box, color);
+        }
+
+        private static void Paint(GameObject target, Color color)
+        {
+            var renderer = target.GetComponent<Renderer>();
+            if (renderer == null) return;
+
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Standard");
+
+            var material = new Material(shader);
+            material.name = "Blockout " + target.name;
+
+            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
+            else material.color = color;
+
+            renderer.sharedMaterial = material;
+        }
+
+        private static Color Hex(string hex)
+        {
+            var value = new Color(
+                System.Convert.ToInt32(hex.Substring(0, 2), 16) / 255f,
+                System.Convert.ToInt32(hex.Substring(2, 2), 16) / 255f,
+                System.Convert.ToInt32(hex.Substring(4, 2), 16) / 255f,
+                1f);
+
+            return value;
+        }
+    }
+}
