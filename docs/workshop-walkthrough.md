@@ -216,7 +216,7 @@ published. That is also why the first thing you check is the version stamp.
 
 ### The full route — lesson first, then the rebuild
 
-7. Stop Play. Put **Lesson Page** back to `https://lvanosdol.github.io/TheLastSafehouse/prototype/lesson-1.html`. **Ctrl+S**.
+7. Stop Play. Put **Lesson Page** back to `https://lvanosdol.github.io/TheLastSafehouse/prototype/lesson-1.html`. **Ctrl+S** — set it while Play is **stopped**, because edits made in Play mode are thrown away when you stop. Forgetting this leaves the game opening the rebuild straight from the bench, with the lesson skipped entirely.
 8. Play, walk, **E**. The top bar should read **lesson page v7**.
 9. Match all eight parts: press **Enter** on a part, then **Enter** on the purpose it lands on. Focus moves for you, so it is
    two keys per part.
