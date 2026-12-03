@@ -194,6 +194,61 @@ The prompt is a label for a sighted player; everything the game needs is in the 
 
 `NOT FOUND` in place of `Computer` or `Player` in the first line names the field to fill. No `Bench ready` line at all means `Bench Interaction` is not on an active object.
 
+## Step 13 — Test the lesson and the rebuild in the game
+
+Everything up to here proves the bench opens a page. This proves the pages themselves, from inside the game.
+
+Because **Lesson Page is a URL**, nothing has to be copied into `StreamingAssets` for this: the game opens whatever is
+published. That is also why the first thing you check is the version stamp.
+
+### Fast path — the rebuild on its own
+
+1. Select `Bench Trigger` → **Bench Interaction**.
+2. Set **Lesson Page** to `https://lvanosdol.github.io/TheLastSafehouse/prototype/assembly.html`.
+3. **Ctrl+S**.
+4. Press **Play**, then **click once inside the Game view**.
+5. Walk forward with **W** until the prompt appears, and press **E**.
+6. In the browser window, look at the top bar: it must say **build page v10**. If it says v9 or nothing, press **Ctrl+F5** in
+   the browser window.
+
+**You should see:** three labelled areas — *Inside the case*, *Rear of the case*, *On the bench* — with twelve drawn parts on
+ the bench and thirteen places to put them.
+
+### The full route — lesson first, then the rebuild
+
+7. Stop Play. Put **Lesson Page** back to `https://lvanosdol.github.io/TheLastSafehouse/prototype/lesson-1.html`. **Ctrl+S**.
+8. Play, walk, **E**. The top bar should read **lesson page v7**.
+9. Match all eight parts: press **Enter** on a part, then **Enter** on the purpose it lands on. Focus moves for you, so it is
+   two keys per part.
+10. When the last part is matched, the **rebuild link appears** — in the box under the matching and in the navigation bar.
+    Press **Tab** to it and **Enter**.
+
+**You should see:** the rebuild page opens in the same window, still showing v10.
+
+### What to try, and what each proves
+
+| Try this | What should happen |
+|---|---|
+| Pick up the **cooler** and press **Enter** on the top of the processor | Refused: there is no processor in the socket. Mara explains why |
+| Pick up the **processor**, look at the places | The CPU socket says **fits**; the memory slots say it does not |
+| Press **Enter** on the CPU socket | The processor goes in, and focus moves to the next part on the bench |
+| Press **Escape** while holding a part | It goes back to the bench |
+| Drag a part with the mouse onto a place | The same placement, so both routes work |
+| Press **the power button** with the switch off | *Nothing happens. No fans, no lights.* |
+| Switch on, press power again with the clips open | *POST beeps: memory detection error.* |
+| Put the monitor cable in the motherboard port, finish, press power | *MONITOR: NO SIGNAL* |
+| Move it to the graphics card port and press power | The POST block, then WORKSHOP APPLICATION: NOT RESPONDING, then the flicker line |
+| Close the browser window with its **X**, then press **W** | You walk. The game no longer pauses while the page is open, so there is nothing to hand back |
+
+### If something looks wrong
+
+| What you see | What it means |
+|---|---|
+| Stamp says v9, or there is no stamp | The browser cached the old page. **Ctrl+F5** in the browser window |
+| Pictures missing beside the parts | Same: cached page |
+| Pressing **E** opens nothing | Lesson Page blank, or `Bench Interaction`'s **Browser** field empty |
+| A part goes into the wrong place with no complaint | A real fault: tell me which part and which place |
+
 ## If something goes wrong
 
 | What you see | What it means | Fix |
