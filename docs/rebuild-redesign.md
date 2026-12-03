@@ -84,22 +84,34 @@ and then recognises it on the bench. That is the whole point of adding them, and
 For a screen reader the drawings are decorative — `aria-hidden` — because the part's name is already the button's text. Nobody
 has to interpret a picture to use the page.
 
-## Picking up, and what lights up
+## Picking up: nothing is revealed
 
-When a part is picked up:
+**Revised 2026-11-27 at the owner's instruction.** The first plan had the places light up and say "fits". That is the
+answer handed over before the player has thought about it, and it turns the rebuild into the matching task with pictures.
 
-- every place that **would** take it is marked visually (border and background change, plus the word "fits" after its name);
-- places that would not take it are dimmed, and say "does not take the processor";
-- a place that takes it but is not ready yet says why, in words: "Standoffs — needs the processor, memory, cooler and fan cable first".
+So:
 
-Announcing by colour alone is not allowed, so the state is always in the text of the button itself. The accessible name of a place therefore changes with what is in hand, which is exactly what a screen-reader user needs to decide where to press Enter.
+- picking a part up marks **nothing** and says nothing about where it goes;
+- a place never says what it takes, and never says whether the held part fits;
+- trying a place is how you find out. A wrong place says only **"That does not fit there."** — it does not name the
+  right one, because that would be doing the thinking;
+- a place that is right but not ready says only what is true of itself: "There is nothing under it yet."
+
+The machine still refuses what is physically impossible, and it still never punishes an attempt.
+
+## Help, only when asked
+
+- **Pressing the power button** is how a build is tested. If it will not start, Mara explains the fault in the machine's own
+  words — fans that start and stop, a memory detection error, no signal — which is the lesson.
+- **"Ask Mara for a hint"** is there for a player who is stuck. It names what has not gone in yet ("the processor is still
+  on the bench") and never where it goes. It can be pressed as often as wanted, and costing nothing is the point.
 
 ## Mouse and keyboard, same state
 
 | | Mouse | Keyboard |
 |---|---|---|
 | Pick up | Drag a part from the bench | Enter on a part on the bench |
-| Find a place | Places light up as you drag | Focus moves to the first place that fits; Tab walks the places, each announcing whether it fits |
+| Find a place | Drag the part over the places and try one | Focus moves to the first place; Tab walks them, all silent about whether they fit |
 | Put in | Drop on a place | Enter on the place |
 | Put back | Drop anywhere on the bench | Escape, or Enter on the held part again |
 
@@ -132,7 +144,7 @@ not to ask it.
 1. Every part and every place is a real button with a name that states its state, and every part carries a schematic drawing
    that the reader ignores and the eye recognises.
 2. Nothing depends on colour, drag, or a pointer.
-3. Picking up, placing, refusing and returning are each announced once.
+3. Picking up, placing, refusing and returning are each announced once. No place ever reveals what it takes.
 4. Focus always lands somewhere sensible: first fitting place on pick-up, next part after placing.
 5. A refusal names the part and the reason, and costs nothing.
 6. Works at 950 px wide and at 124% text with no overflow or clipping.

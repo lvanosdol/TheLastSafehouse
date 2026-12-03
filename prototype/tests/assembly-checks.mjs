@@ -182,21 +182,41 @@ try {
     regions.caseSlots === 10 && regions.rearSlots === 3 && regions.benchItems === 12, JSON.stringify(regions));
   check('The regions are named', regions.headings.join('|') === 'Inside the case|Rear of the case|On the bench', regions.headings.join('|'));
 
+  // ---- picking up must not give the answer away --------------------------
+
   await pick('cpu');
-  check('Picking up moves focus to the first place that fits', (await focusedAttr()) === 'cpu-socket', await focusedAttr());
-  const marked = await page.evaluate(() => Array.from(document.querySelectorAll('.slot.fits')).map((el) => el.getAttribute('data-target')));
-  check('Exactly the CPU socket fits a processor', marked.join(',') === 'cpu-socket', marked.join(','));
-  check('A place that fits says so in words', /fits/.test(await slotText('cpu-socket')), await slotText('cpu-socket'));
-  check('A wrong place says what it does not take', /does not take the processor/.test(await slotText('memory-slots')), await slotText('memory-slots'));
+  const revealed = await page.evaluate(() => ({
+    marked: document.querySelectorAll('.slot.fits, .slot.waits, .slot.dim').length,
+    stateText: Array.from(document.querySelectorAll('.slot-state')).filter((el) => el.textContent.trim()).length,
+    anyFitsWord: Array.from(document.querySelectorAll('.slot')).some((el) => /\bfits\b|does not take/i.test(el.textContent)),
+  }));
+
+  check('No place is marked as fitting until the player tries it', revealed.marked === 0 && revealed.stateText === 0);
+  check('No place says in words that it fits or does not', revealed.anyFitsWord === false);
   check('The held part is marked pressed', await page.$eval('.item[data-item="cpu"]', (el) => el.getAttribute('aria-pressed') === 'true'));
+
+  // A refusal must correct the attempt without naming the right place.
+  await put('memory-slots');
+  const refusal = await page.$eval('#mara', (el) => el.textContent.replace(/\s+/g, ' ').trim());
+  check('A wrong place is refused', /does not fit there/i.test(refusal), refusal);
+  check('The refusal does not name the right place', !/cpu socket/i.test(refusal), refusal);
 
   await escape();
   check('Escape puts the part back and focus returns to it', (await focusedAttr()) === 'cpu', await focusedAttr());
-  check('Nothing is marked once the part is back', (await page.$$('.slot.fits, .slot.waits, .slot.dim')).length === 0);
 
-  await pick('cooler');
-  check('A right place that is not ready says why, in words', /needs the processor first/.test(await slotText('cpu-top')), await slotText('cpu-top'));
-  await escape();
+  // ---- a hint on demand, and no penalty for asking -----------------------
+
+  await page.focus('#hint');
+  await page.keyboard.press('Enter');
+  await sleep(120);
+  const firstHint = await page.$eval('#mara', (el) => el.textContent.replace(/\s+/g, ' ').trim());
+  check('Asking for a hint names what has not gone in yet', /has not gone in yet/i.test(firstHint), firstHint);
+
+  await page.keyboard.press('Enter');
+  await sleep(120);
+  const secondHint = await page.$eval('#mara', (el) => el.textContent.replace(/\s+/g, ' ').trim());
+  check('Asking twice is allowed and says the same thing', secondHint === firstHint, secondHint);
+  check('A hint does not fit anything for the player', (await filled('cpu-socket')) === '');
 
   await pick('cpu');
   await page.keyboard.press('Enter');
@@ -218,7 +238,8 @@ try {
     fire(item, 'dragend');
     return { lit, filled: /Fitted:/.test(slot.textContent) };
   });
-  check('Dragging lights the place and dropping puts the part in', dragged.lit && dragged.filled, JSON.stringify(dragged));
+  check('Dragging a part onto a place puts it in', dragged.filled, JSON.stringify(dragged));
+  check('Dragging does not light places up first', dragged.lit === false, JSON.stringify(dragged));
   await put('cpu-socket');
 
   const dropBack = await page.evaluate(() => {
@@ -257,12 +278,15 @@ try {
   await escape();
 
   await place('cpu', 'memory-slots');
-  check('A processor on the memory slots is refused by name',
-    /processor does not go in the memory slots/i.test(await mara()) && /goes in the cpu socket/i.test(await mara()), await mara());
+  const wrongPlace = await mara();
+  check('A processor on the memory slots is refused', /does not fit there/i.test(wrongPlace), wrongPlace);
+  check('The refusal leaves the player to work out where it goes', !/cpu socket/i.test(wrongPlace), wrongPlace);
   await escape();
 
   await place('board', 'standoffs');
-  check('The board will not go in until it is ready', /not ready to go in/i.test(await mara()) && /processor/i.test(await mara()), await mara());
+  const boardRefusal = await mara();
+  check('The board will not go in until it is ready', /not ready/i.test(boardRefusal), boardRefusal);
+  check('And does not list the parts for the player', !/processor|memory|cooler/i.test(boardRefusal), boardRefusal);
   await escape();
 
   // ---- a full build, with the monitor in the wrong port ----------------

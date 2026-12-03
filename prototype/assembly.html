@@ -168,7 +168,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     <a href="lesson-1.html">Lesson and practice</a>
     <a href="#parts">Parts on the bench</a>
     <a href="#build">The build</a>
-    <span class="build-stamp" aria-hidden="true">build page v10 · 2026-12-03</span>
+    <span class="build-stamp" aria-hidden="true">build page v11 · 2026-12-03</span>
     <span class="window-size" id="window-size" aria-hidden="true"></span>
   </nav>
 
@@ -183,8 +183,9 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
       Take your time. Everything you need is on the bench, and nothing here can be broken.</p>
 
     <h2 id="machine-heading">The machine</h2>
-    <p>Pick a part up from the bench. The places that will take it say "fits". Press Enter on a place to
-      put the part in, or Escape to put it back. You can also drag a part with the mouse.</p>
+    <p>Pick a part up from the bench and try a place. The machine will refuse what cannot go there.
+      Press Enter to put a part in, Escape to put it back, or drag it with the mouse. Ask Mara for a hint
+      if you are stuck; there is no penalty for needing one.</p>
     <div class="machine">
       <section class="region case" aria-labelledby="case-heading">
         <h3 id="case-heading">Inside the case</h3>
@@ -209,6 +210,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
       <button type="button" id="clips" aria-pressed="false">Close the memory clips</button>
       <button type="button" id="switch" aria-pressed="false">Switch the power supply on</button>
       <button type="button" id="power">Press the power button</button>
+      <button type="button" id="hint">Ask Mara for a hint</button>
       <button type="button" id="reset">Start the build again</button>
     </div>
 
@@ -344,30 +346,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     var boardIn = inPlace('standoffs');
     var allowed = item.home === targetId || (item.id === 'monitor' && targetId === 'board-video');
 
-    function wait(text, short) { return { kind: 'wait', text: text, short: short }; }
+    function wait(text) { return { kind: 'wait', text: text }; }
 
     if (inPlace(targetId)) {
       return { kind: 'taken', text: 'That place already has something in it.', short: 'already taken' };
     }
 
     if (!allowed) {
-      return {
-        kind: 'wrong',
-        text: 'The ' + lower + ' does not go in the ' + nameOf(targetId).toLowerCase() + '. It goes in the ' +
-          nameOf(item.home).toLowerCase() + '.',
-        short: 'does not take the ' + lower
-      };
+      // Naming the right place would be doing the player's thinking for them.
+      return { kind: 'wrong', text: 'That does not fit there.' };
     }
 
     if (targetId === 'memory-slots' && boardIn) {
-      return wait('Memory goes in while the board is still on the bench. It is screwed into the case now.',
-        'needs the board back on the bench');
+      return wait('Memory goes in while the board is still on the bench. It is screwed into the case now.');
     }
     if (targetId === 'cpu-top' && !where('cpu')) {
-      return wait('The cooler has nothing to sit on yet. Fit the processor first.', 'needs the processor first');
+      return wait('The cooler has nothing to sit on yet. Fit the processor first.');
     }
     if (targetId === 'fan-header' && !where('cooler')) {
-      return wait('There is no cooler to plug in yet. Fit the cooler first.', 'needs the cooler first');
+      return wait('There is no cooler to plug in yet. Fit the cooler first.');
     }
     if (targetId === 'standoffs') {
       var ready = [];
@@ -376,24 +373,23 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
       if (!where('cooler')) ready.push('the cooler');
       if (!where('fan')) ready.push('the fan cable');
       if (ready.length) {
-        return wait('The board is not ready to go in. It still needs ' + listNames(ready) + ' fitted on the bench.',
-          'needs ' + listNames(ready) + ' first');
+        return wait('The board is not ready to go into the case yet.');
       }
     }
     if (targetId === 'm2-slot' && !boardIn) {
-      return wait('The M.2 slot is underneath the board. Fit the board into the case first.', 'needs the board in the case first');
+      return wait('The M.2 slot is underneath the board. Fit the board into the case first.');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power' || targetId === 'pcie-slot' || targetId === 'board-video') && !boardIn) {
-      return wait('The board is not in the case yet, so there is nothing there to connect.', 'needs the board in the case first');
+      return wait('The board is not in the case yet, so there is nothing there to connect.');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power') && !where('psu')) {
-      return wait('There is no power supply in the case to run that cable from.', 'needs the power supply first');
+      return wait('There is no power supply in the case to run that cable from.');
     }
     if (targetId === 'gpu-port' && !where('gpu')) {
-      return wait('There is no graphics card fitted. Its ports only exist once it is in the slot.', 'needs the graphics card first');
+      return wait('There is no graphics card fitted. Its ports only exist once it is in the slot.');
     }
     if (targetId === 'desk' && !where('psu')) {
-      return wait('There is no power supply to run the mains cable to.', 'needs the power supply first');
+      return wait('There is no power supply to run the mains cable to.');
     }
 
     return null;
@@ -584,16 +580,13 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     held = itemId;
     refresh();
 
-    var fits = TARGETS.filter(function (target) { return !refusal(itemId, target.id); });
-    var name = itemById(itemId).name;
+    // Nothing is marked as fitting. Working out where a part belongs is the
+    // lesson; the machine only refuses what cannot physically go.
+    say(itemById(itemId).name + ' picked up. Tab through the places and press Enter to try one, '
+      + 'or Escape to put it back.');
 
-    if (fits.length) {
-      say(name + ' picked up. It fits: ' + listNames(fits.map(function (t) { return t.name; })) +
-        '. Press Enter on a place to put it in, or Escape to put it back.');
-      moveFocus(document.querySelector('.slot[data-target="' + fits[0].id + '"]'));
-    } else {
-      say(name + ' picked up, but nothing will take it yet. Press Escape to put it back, or Tab to see why.');
-    }
+    var first = document.querySelector('.slot');
+    if (first) moveFocus(first);
   }
 
   // Every place states its own state in its name, so the answer to "where does
@@ -616,20 +609,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
         ? 'Fitted: ' + itemById(contents[0]).name
         : 'Empty';
 
-      var verdict = held ? refusal(held, target.id) : null;
-      var state = '';
-      var kind = '';
-
-      if (held) {
-        if (!verdict) { state = 'fits'; kind = 'fits'; }
-        else if (verdict.kind === 'wait') { state = verdict.short; kind = 'waits'; }
-        else { state = verdict.short; kind = 'dim'; }
-      }
-
-      slot.classList.toggle('fits', kind === 'fits');
-      slot.classList.toggle('waits', kind === 'waits');
-      slot.classList.toggle('dim', kind === 'dim');
-      slot.querySelector('.slot-state').textContent = state;
+      slot.classList.remove('fits', 'waits', 'dim');
+      slot.querySelector('.slot-state').textContent = '';
     });
 
     var mounted = Boolean(inPlace('standoffs'));
@@ -773,7 +754,33 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     say(powerOn ? 'Power supply switched on. The case still has no power until the button is pressed.' : 'Power supply switched off.');
   });
 
+  // A hint names what has not gone in yet. It never says where a part belongs,
+  // which is the part of the task worth doing yourself, and asking costs nothing.
+  function hint() {
+    var order = ['cpu', 'ram', 'cooler', 'fan', 'board', 'ssd', 'psu', 'atx', 'eps', 'gpu', 'monitor', 'desk'];
+    var missing = null;
+
+    for (var i = 0; i < order.length; i += 1) {
+      if (!where(order[i])) {
+        missing = itemById(order[i]);
+        break;
+      }
+    }
+
+    if (!missing) {
+      mara('Everything is fitted. Press the power button and let the machine tell you what it thinks.');
+      say('Hint: everything is fitted. Press the power button.');
+      return;
+    }
+
+    mara('Look at the bench: the ' + missing.name.toLowerCase() +
+      ' has not gone in yet. Fitting it is the next thing to work out.');
+    say('Hint: the ' + missing.name.toLowerCase() + ' is still on the bench.');
+  }
+
   document.getElementById('power').addEventListener('click', evaluate);
+
+  document.getElementById('hint').addEventListener('click', hint);
 
   document.getElementById('reset').addEventListener('click', function () {
     placed = {};
