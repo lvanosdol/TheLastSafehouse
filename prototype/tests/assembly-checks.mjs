@@ -119,6 +119,23 @@ try {
   check('The page says it is simulated', /Simulated workbench/.test(shape.simulation));
   check('The build links back to the lesson', shape.linkToLesson);
 
+  const pictures = await page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll('.item'));
+    return {
+      drawn: items.filter((item) => item.querySelector('svg')).length,
+      total: items.length,
+      decorative: items.every((item) => {
+        const svg = item.querySelector('svg');
+        return !svg || svg.getAttribute('aria-hidden') === 'true';
+      }),
+      named: items.every((item) => (item.textContent || '').trim().length > 2),
+    };
+  });
+
+  check('Every part on the bench is drawn', pictures.drawn === pictures.total, `${pictures.drawn}/${pictures.total}`);
+  check('The drawings are decorative, so nothing has to be interpreted', pictures.decorative);
+  check('Every part still has a name in text', pictures.named);
+
   async function pick(itemId) {
     await page.focus('.item[data-item="' + itemId + '"]');
     await page.keyboard.press('Enter');

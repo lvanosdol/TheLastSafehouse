@@ -139,7 +139,9 @@ details {
   padding: 0.6rem 0.8rem;
 }
 details[open] { background: var(--surface-2); }
-summary { cursor: pointer; font-weight: 600; }
+summary { cursor: pointer; font-weight: 600; display: flex; gap: 0.6rem; align-items: center; }
+.glyph { flex: 0 0 auto; display: inline-flex; }
+.glyph svg { width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 1.5; }
 summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .detail-body { margin-top: 0.6rem; }
 .detail-body p { margin: 0 0 0.5rem; }
@@ -209,7 +211,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
     <a href="#guide-heading">Parts</a>
     <a href="#match-heading">Matching</a>
     <a href="assembly.html" id="nav-build" hidden>Build the computer</a>
-    <span class="build-stamp" aria-hidden="true">lesson page v6 · 2026-11-27</span>
+    <span class="build-stamp" aria-hidden="true">lesson page v7 · 2026-11-27</span>
     <span class="window-size" id="window-size" aria-hidden="true"></span>
   </nav>
 
@@ -397,6 +399,28 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
     return order;
   }
 
+  // One schematic drawing per part, drawn with strokes so it inherits the text
+  // colour and survives high contrast. Decorative: the part's name is already
+  // the button's text, so a reader has nothing to interpret.
+  var GLYPHS = {
+    cpu: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 9h6M9 12h6M9 15h6M12 9v6"/><path d="M6 6h4"/></svg>',
+    ram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="7" rx="1"/><path d="M7 7v3M10 7v3M13 7v3M16 7v3M2 16h20"/></svg>',
+    cooler: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="12" cy="12" r="5"/><path d="M12 7v5l4 3M12 12l-4 3"/></svg>',
+    fan: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M10 7v6a3 3 0 0 0 4 0"/><rect x="9" y="15" width="6" height="5" rx="1"/></svg>',
+    board: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="1"/><rect x="5" y="6" width="5" height="5"/><rect x="13" y="6" width="8" height="3"/><rect x="13" y="11" width="8" height="2"/><path d="M5 16h16"/></svg>',
+    ssd: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M16 8v2M19 8v2M6 11h6"/></svg>',
+    psu: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="10" cy="12" r="4"/><path d="M18 9v3M18 14h.01"/></svg>',
+    atx: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M5 10h2M9 10h2M13 10h2M17 10h2M5 14h2M9 14h2M13 14h2M17 14h2"/></svg>',
+    eps: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="8" rx="1"/><path d="M7 11h2M11 11h2M15 11h2M7 14h2M11 14h2M15 14h2"/></svg>',
+    gpu: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="8" rx="1"/><circle cx="8" cy="10" r="2.5"/><path d="M14 10h5M2 8v4"/></svg>',
+    monitor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M9 16v3M15 16v3"/></svg>',
+    desk: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="12" width="13" height="6" rx="1"/><path d="M4 15h2M8 15h2M12 15h1"/><ellipse cx="19" cy="15" rx="3" ry="2.5"/></svg>'
+  };
+
+  function glyphFor(id) {
+    return GLYPHS[id] || '';
+  }
+
   function partById(id) {
     for (var i = 0; i < PARTS.length; i += 1) {
       if (PARTS[i].id === id) return PARTS[i];
@@ -422,7 +446,9 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
     PARTS.forEach(function (part) {
       var details = document.createElement('details');
       var summary = document.createElement('summary');
-      summary.textContent = part.name;
+      summary.innerHTML = '<span class="glyph">' + glyphFor(part.id) + '</span>' +
+        '<span class="part-name"></span>';
+      summary.querySelector('.part-name').textContent = part.name;
 
       var body = document.createElement('div');
       body.className = 'detail-body';
