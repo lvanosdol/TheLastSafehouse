@@ -272,8 +272,14 @@ try {
   // ---- what the machine refuses, and why -------------------------------
 
   await place('cooler', 'cpu-top');
-  check('A cooler cannot go on an empty socket', /nothing to sit on yet/i.test(await mara()), await mara());
-  check('The refusal reaches the assertive region', /nothing to sit on/i.test(await alertRegion()), await alertRegion());
+  const notYet = await mara();
+  check('A cooler cannot go on an empty socket', /cannot go there yet/i.test(notYet), notYet);
+  check(
+    '"Cannot go there yet" is distinct from "does not fit there"',
+    !/does not fit there/i.test(notYet),
+    notYet
+  );
+  check('The refusal reaches the assertive region', /cannot go there yet/i.test(await alertRegion()), await alertRegion());
   check('The refused part stays on the bench', (await filled('cpu-top')) === '');
   await escape();
 

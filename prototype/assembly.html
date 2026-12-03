@@ -168,7 +168,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     <a href="lesson-1.html">Lesson and practice</a>
     <a href="#parts">Parts on the bench</a>
     <a href="#build">The build</a>
-    <span class="build-stamp" aria-hidden="true">build page v11 · 2026-12-03</span>
+    <span class="build-stamp" aria-hidden="true">build page v12 · 2026-12-03</span>
     <span class="window-size" id="window-size" aria-hidden="true"></span>
   </nav>
 
@@ -358,13 +358,13 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
     }
 
     if (targetId === 'memory-slots' && boardIn) {
-      return wait('Memory goes in while the board is still on the bench. It is screwed into the case now.');
+      return wait('It cannot go there yet: the board is screwed into the case.');
     }
     if (targetId === 'cpu-top' && !where('cpu')) {
-      return wait('The cooler has nothing to sit on yet. Fit the processor first.');
+      return wait('It cannot go there yet: there is nothing under it.');
     }
     if (targetId === 'fan-header' && !where('cooler')) {
-      return wait('There is no cooler to plug in yet. Fit the cooler first.');
+      return wait('It cannot go there yet: there is nothing to plug it into.');
     }
     if (targetId === 'standoffs') {
       var ready = [];
@@ -373,23 +373,23 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:fo
       if (!where('cooler')) ready.push('the cooler');
       if (!where('fan')) ready.push('the fan cable');
       if (ready.length) {
-        return wait('The board is not ready to go into the case yet.');
+        return wait('It cannot go there yet: the board is not ready.');
       }
     }
     if (targetId === 'm2-slot' && !boardIn) {
-      return wait('The M.2 slot is underneath the board. Fit the board into the case first.');
+      return wait('It cannot go there yet: the board is not in the case.');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power' || targetId === 'pcie-slot' || targetId === 'board-video') && !boardIn) {
-      return wait('The board is not in the case yet, so there is nothing there to connect.');
+      return wait('It cannot go there yet: the board is not in the case.');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power') && !where('psu')) {
-      return wait('There is no power supply in the case to run that cable from.');
+      return wait('It cannot go there yet: there is no power supply to run it from.');
     }
     if (targetId === 'gpu-port' && !where('gpu')) {
-      return wait('There is no graphics card fitted. Its ports only exist once it is in the slot.');
+      return wait('It cannot go there yet: there is no card there.');
     }
     if (targetId === 'desk' && !where('psu')) {
-      return wait('There is no power supply to run the mains cable to.');
+      return wait('It cannot go there yet: there is no power supply.');
     }
 
     return null;

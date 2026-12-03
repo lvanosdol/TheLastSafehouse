@@ -229,7 +229,7 @@ published. That is also why the first thing you check is the version stamp.
 
 | Try this | What should happen |
 |---|---|
-| Pick up the **cooler** and press **Enter** on the top of the processor | Refused: there is no processor in the socket. Mara explains why |
+| Pick up the **cooler** and press **Enter** on the top of the processor | Refused as **"It cannot go there yet: there is nothing under it"** — not as "does not fit", which is the wrong-place message |
 | Pick up the **processor**, look at the places | The CPU socket says **fits**; the memory slots say it does not |
 | Press **Enter** on the CPU socket | The processor goes in, and focus moves to the next part on the bench |
 | Press **Escape** while holding a part | It goes back to the bench |

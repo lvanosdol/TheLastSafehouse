@@ -54,8 +54,8 @@ Drawn with CSS borders and labels, not an image and not a canvas. Every place is
 
 Two kinds of refusal, and they are different sentences:
 
-- **"The processor does not go in the memory slots. It goes in the CPU socket."** — wrong place.
-- **"The cooler has nothing to sit on yet. Fit the processor first."** — right place, not yet possible.
+- **"That does not fit there."** — wrong place. No hint at the right one.
+- **"It cannot go there yet: there is nothing under it."** — right place, not possible yet, and it says so plainly.
 
 ## Pictures of the parts
 
@@ -95,7 +95,9 @@ So:
 - a place never says what it takes, and never says whether the held part fits;
 - trying a place is how you find out. A wrong place says only **"That does not fit there."** — it does not name the
   right one, because that would be doing the thinking;
-- a place that is right but not ready says only what is true of itself: "There is nothing under it yet."
+- a place that is right but not ready says so **explicitly**, so it is never confused with the wrong place:
+  "It cannot go there yet: there is nothing under it." The owner asked for that wording after trying it — "does not
+  fit" and "cannot go there yet" are different messages, and the player needs to know which one they hit
 
 The machine still refuses what is physically impossible, and it still never punishes an attempt.
 
