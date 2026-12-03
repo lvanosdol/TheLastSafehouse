@@ -20,15 +20,32 @@ namespace Safehouse.Workshop.EditorTools
     {
         private const string RootName = "Workshop (blockout)";
 
-        private static readonly Color Floor = Hex("2a2f36");
-        private static readonly Color Wall = Hex("1b2027");
-        private static readonly Color Ceiling = Hex("141920");
-        private static readonly Color Bench = Hex("3a3f46");
-        private static readonly Color Case = Hex("20252b");
-        private static readonly Color CasePanel = Hex("0d1a2b");
-        private static readonly Color Screen = Hex("101d30");
-        private static readonly Color Metal = Hex("4a5158");
-        private static readonly Color Mara = Hex("7f8fa6");
+        // A surface is a colour plus the two numbers that decide what it looks like:
+        // metallic and smoothness. Named so the tables in docs/art-pass.md and the
+        // build stay the same list.
+        private struct Surface
+        {
+            public readonly Color Colour;
+            public readonly float Metallic;
+            public readonly float Smoothness;
+
+            public Surface(Color colour, float metallic, float smoothness)
+            {
+                Colour = colour;
+                Metallic = metallic;
+                Smoothness = smoothness;
+            }
+        }
+
+        private static readonly Surface Floor = new Surface(Hex("23272d"), 0f, 0.18f);
+        private static readonly Surface Wall = new Surface(Hex("1a1f26"), 0f, 0.06f);
+        private static readonly Surface Ceiling = new Surface(Hex("151a20"), 0f, 0.04f);
+        private static readonly Surface Bench = new Surface(Hex("464d55"), 0.65f, 0.32f);
+        private static readonly Surface Case = new Surface(Hex("171b20"), 0.35f, 0.42f);
+        private static readonly Surface CasePanel = new Surface(Hex("0d1a2b"), 0.2f, 0.62f);
+        private static readonly Surface Screen = new Surface(Hex("0b1524"), 0.1f, 0.55f);
+        private static readonly Surface Metal = new Surface(Hex("4a5158"), 0.8f, 0.3f);
+        private static readonly Surface Mara = new Surface(Hex("7f8fa6"), 0f, 0.12f);
 
         [MenuItem("Safehouse/Build the Workshop blockout")]
         public static void Build()
@@ -48,6 +65,9 @@ namespace Safehouse.Workshop.EditorTools
             BuildPeripherals(root.transform);
             BuildMara(root.transform);
             BuildLights(root.transform);
+
+            // Low flat ambient, so the corners are dark without being black.
+            RenderSettings.ambientLight = Hex("2b3240");
 
             Debug.Log("[WorkshopBlockout] Built the Workshop at real scale. The bench top sits at y = 1.0, " +
                       "the player's eye at 1.6, and the case is a 45 cm mid-tower.");
@@ -171,17 +191,17 @@ namespace Safehouse.Workshop.EditorTools
             fillLight.color = Hex("cfd8e8");
         }
 
-        private static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
+        private static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface)
         {
             var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
             box.name = name;
             box.transform.SetParent(parent, false);
             box.transform.localPosition = position;
             box.transform.localScale = scale;
-            Paint(box, color);
+            Paint(box, surface);
         }
 
-        private static void Paint(GameObject target, Color color)
+        private static void Paint(GameObject target, Surface surface)
         {
             var renderer = target.GetComponent<Renderer>();
             if (renderer == null) return;
@@ -192,8 +212,13 @@ namespace Safehouse.Workshop.EditorTools
             var material = new Material(shader);
             material.name = "Blockout " + target.name;
 
-            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
-            else material.color = color;
+            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", surface.Colour);
+            else material.color = surface.Colour;
+
+            // These two are why a floor reads as concrete and a bench as steel.
+            if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", surface.Metallic);
+            if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", surface.Smoothness);
+            else if (material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness", surface.Smoothness);
 
             renderer.sharedMaterial = material;
         }

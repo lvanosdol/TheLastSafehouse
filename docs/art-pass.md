@@ -35,19 +35,26 @@ Every number is metres, and the bench is deliberately the one already in the sce
 
 Player eye height stays **1.6 m**. If that number changes, everything reads wrong: the bench becomes a table or a wall.
 
-## Colours
+## Surfaces
 
-The web layer's palette is the guide, because the browser window covers the screen and the two must not fight:
+No textures yet, and none are needed for this stage: URP Lit's **metallic** and **smoothness** do most of the work, and they
+are numbers rather than assets. The builder sets all of these, so the table and the build cannot drift apart.
 
-| Surface | Colour | Why |
-|---|---|---|
-| Floor | `#2a2f36` worn concrete | Dark enough that the bench and case stand out |
-| Walls | `#1b2027` | Slightly darker than the floor, so the room has depth |
-| Bench | `#3a3f46` steel, top `#4a5158` | Cool grey, not wood: this is a workshop, not a kitchen |
-| Case | `#20252b` with a `#0d1a2b` panel | Matches the simulated desktop's background |
-| Accents | `#ffd166` on indicators only | The focus colour, used sparingly |
+| Surface | Colour | Metallic | Smoothness | Reads as |
+|---|---|---|---|---|
+| Floor | `#23272d` | 0.00 | 0.18 | worn concrete with a little sheen |
+| Walls | `#1a1f26` | 0.00 | 0.06 | painted plaster, flat |
+| Ceiling | `#151a20` | 0.00 | 0.04 | darker than the walls, so the room has a top |
+| Bench top and apron | `#464d55` | 0.65 | 0.32 | brushed steel |
+| Legs, brackets, plugs | `#4a5158` | 0.80 | 0.30 | bare metal |
+| Case shell | `#171b20` | 0.35 | 0.42 | black anodised |
+| Case side panel | `#0d1a2b` | 0.20 | 0.62 | tinted glass; matches the desktop's background |
+| Monitor panel | `#0b1524` | 0.10 | 0.55 | a dark screen, switched off |
+| Mara (placeholder) | `#7f8fa6` | 0.00 | 0.12 | cloth, deliberately quiet |
+| Ambient light | `#2b3240` | — | — | dark corners, not black ones |
 
-No colour carries meaning on its own — that rule applies to the world too, so any indicator light in the room is duplicated in the page.
+Two of these are load-bearing for reading the room: the floor is **darker than the walls are light**, which stops it looking
+like a sheet of paper, and the bench is the only metallic surface at eye level, which is why the eye finds it.
 
 ## Lighting
 
@@ -66,7 +73,8 @@ What the real Mara needs, when someone can model her: a human silhouette at 1.7 
 ## Order of work
 
 1. **Blockout** — `unity/Editor/WorkshopBlockout.cs`, one menu item, real dimensions, flat materials. Done when the room reads correctly from the player's eye.
-2. **Materials** — a proper concrete, steel and case material; no textures needed beyond a roughness map.
+2. **Materials** — done in the blockout pass with metallic and smoothness numbers, so a rebuild produces the whole look.
+   Textures come later, and only if the flat surfaces still read as flat on a real monitor.
 3. **Props** — the case's side panel, cables on the bench, a tool tray. These are what make it a workshop.
 4. **Mara** — placeholder capsule now; a modelled figure when there is one.
 5. **Lighting** — the three lights above, then a post-process volume to match the page's contrast.
