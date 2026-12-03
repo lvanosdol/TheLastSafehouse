@@ -37,8 +37,8 @@ Do not fix anything during a run. Write it down and keep going — a half-fixed 
 | A6 | Pick up a part with **Enter**, **Tab** to a purpose, **Enter** to place it | The purpose shows "Matched: …" and the part leaves the bench |
 | A7 | Put two parts in the wrong places and press **Check my answers** | Each wrong purpose says what is wrong; nothing is locked; you can fix both |
 | A8 | Fix them, check again, then follow the link to the build | The matching reports all eight matched, and the build page opens |
-| A9 | On the build, try the cooler first, then a processor onto the memory slots | Both are refused with a reason, and nothing is misplaced |
-| A10 | Build it completely, closing the clips, switching the supply on, pressing the button | The POST block appears, then **WORKSHOP APPLICATION: NOT RESPONDING**, then the flicker line |
+| A9 | On the rebuild, put the cooler on the top of the processor before the processor is in; then put the processor into the memory slots; then press **Ask Mara for a hint** | The first says **"It cannot go there yet"** and the second **"That does not fit there"**; the hint names what has not gone in yet and never where it goes |
+| A10 | Build it completely, closing the clips, switching the supply on, pressing the button | The POST block appears, then **WORKSHOP APPLICATION: NOT RESPONDING**, then the flicker line. Nothing on the page told you where a part went |
 | A11 | Follow the link back to the lesson | It returns, with the lesson still usable |
 | A12 | On either page, press **A+** twice | Text grows, nothing overlaps or is cut off, and the last line is still readable |
 
@@ -56,8 +56,8 @@ Start NVDA before opening the page. Read the Speech Viewer, not just the sound, 
 | B6 | Press **Enter** on a purpose | The purpose it was matched to is spoken, then "Next: <part>", and focus has moved to the next part on the bench — so the whole matching is Enter, Enter, Enter |
 | B7 | Put one part somewhere wrong and press **Check my answers** | The summary says how many are right and which part is wrong; the wrong purpose, when tabbed to, reads "Not yet. That is <part>'s job…" |
 | B8 | Solve all eight and check | "All 8 matched…", focus lands on the summary, and **only now** does the rebuild link appear — in the box under it and in the navigation bar |
-| B9 | On the build page, try the cooler first | The refusal is spoken as an error, and it names the processor |
-| B10 | Press the power button with the switch off | "Nothing happens. No fans, no lights." spoken as an error, with the no-response line visible |
+| B9 | On the rebuild, put the cooler on the top of the processor before the processor is in | The refusal is spoken as an error and says **"It cannot go there yet: there is nothing under it"** — not "does not fit", which is the wrong-place message |
+| B10 | Press the power button with the switch off, then press **Ask Mara for a hint** | "Nothing happens. No fans, no lights." spoken as an error, and the hint names what has not gone in yet |
 | B11 | Finish the build and press the power button | Each POST line is readable, the not-responding line is read, and the flicker sentence is read |
 | B12 | Anywhere: press **A+** twice | The new size is announced, and no text runs off the side of the window |
 
