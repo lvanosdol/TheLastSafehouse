@@ -249,6 +249,32 @@ published. That is also why the first thing you check is the version stamp.
 | Pressing **E** opens nothing | Lesson Page blank, or `Bench Interaction`'s **Browser** field empty |
 | A part goes into the wrong place with no complaint | A real fault: tell me which part and which place |
 
+## Step 14 — Put a room around it (optional, for the art pass)
+
+The Workshop is a floor, a bench and a light. This builds the rest of the room from the numbers in `docs/art-pass.md`:
+walls, a ceiling, bench legs, a case with its side panel, a monitor, keyboard and mouse, a 1.7 m placeholder for Mara,
+and two lights. It is a **blockout** — flat colours and boxes — because the point of this step is scale, not looks.
+
+1. In the **Project** panel, right-click `Assets` → **Create → Folder**, name it exactly `Editor`. (A folder called `Editor`
+   is how Unity knows to keep this script out of the build.)
+2. Copy `unity/Editor/WorkshopBlockout.cs` into `Assets/Editor/`. Wait for the spinner to finish — no red in the Console.
+3. The top menu bar now has a **Safehouse** entry. **Ctrl+S** first, so you can undo the next step with a reload.
+4. **Safehouse → Build the Workshop blockout**.
+5. Look at the **Game** view.
+
+**You should see:** walls around you with a doorway to your left, a ceiling, the bench with legs under it, a dark case on the
+bench with a power button, a monitor behind it, a keyboard and mouse at the front edge, a pale capsule stood to your left, and
+light on the bench.
+
+Three things worth knowing:
+
+- **Nothing else is touched.** The `Floor`, `Bench`, `Player` and `Bench Trigger` are left exactly where they are, because the
+  trigger, the prompt and your start position all depend on them. The case is a separate object, so the bench still works.
+- **To undo it**, select `Workshop (blockout)` in the Hierarchy and delete it. Everything the blockout made is inside that one
+  object.
+- **If the room looks black**, the fill light is doing the work and a URP scene without post-processing reads dark. That is a
+  lighting pass, not a bug.
+
 ## If something goes wrong
 
 | What you see | What it means | Fix |
