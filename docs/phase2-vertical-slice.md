@@ -48,6 +48,27 @@ For Lesson 1 that means: 3D bench as the thing the player approaches, and an acc
 
 **Status 2026-11-27:** tasks 1–3 confirmed in the editor — see `docs/playtests/2026-11-27-workshop-first-run.md`. The click-by-click version for a first-time Unity user is `docs/workshop-walkthrough.md`.
 
+## What this slice settles, and what is placeholder
+
+The question comes up often enough to answer in writing: **the behaviour is real, the look is a stand-in.**
+
+**Settled, and intended to survive:**
+
+- The loop: bench → lesson → practice → rebuild → result → the story beat.
+- The eight parts, their purposes, the thirteen places, the physical dependencies, and the four faults.
+- The accessibility shape: every control in the web layer, keyboard and mouse equal, named buttons, every state said in words.
+- The host: a real browser window, opened by the game, over the game.
+
+**Placeholder, and expected to be replaced:**
+
+- The Workshop: primitives and a bench-sized box, no case, no props, no lighting design.
+- The parts: schematic drawings written in code, not models or illustrations.
+- Characters: nobody is in the room. Mara is a speaker label.
+- Sound, animation, transitions, and the visual design of the pages.
+- The rebuild's presentation — the interaction is settled, how it is drawn is not.
+
+A useful test of which is which: **if it teaches or refuses, it is settled; if it is drawn, it is placeholder.**
+
 ## Explicitly not in the slice
 
 - Lessons 2–7 and the Restoration boss.
