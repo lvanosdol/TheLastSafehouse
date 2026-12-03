@@ -31,7 +31,7 @@ Every number is metres, and the bench is deliberately the one already in the sce
 | Monitor | 0.55 × 0.33 panel | `(0, 1.35, 2.55)` | On a 0.12 stand, tilted slightly |
 | Keyboard | 0.44 × 0.02 × 0.14 | `(0, 1.01, 1.55)` | Front edge of the bench |
 | Mouse | 0.06 × 0.03 × 0.10 | `(0.3, 1.01, 1.55)` | |
-| Mara | 1.7 tall | `(-1.1, 0, 0.9)` | Facing the bench, left of the player |
+| Mara | 1.7 tall, 0.5 wide | `(-1.7, 0, 1.3)` | Facing the bench, left of the player. The first attempt was 0.9 wide and stood in the view like a pill; humans are narrow |
 
 Player eye height stays **1.6 m**. If that number changes, everything reads wrong: the bench becomes a table or a wall.
 
@@ -59,7 +59,7 @@ Reduced-motion players get nothing extra: lighting does not animate.
 
 ## Mara
 
-She is a **placeholder figure in this pass**: a capsule, 1.7 m, at `(-1.1, 0, 0.9)`, in a neutral colour, with a name plate in text above her. No dialogue is attached to her in the world — her lines stay in the page, which is where a screen reader can read them.
+She is a **placeholder figure in this pass**: a body and a head, 1.7 m tall and half a metre wide, at `(-1.7, 0, 1.3)`, in a muted colour so she does not out-shout the bench. No dialogue is attached to her in the world — her lines stay in the page, which is where a screen reader can read them.
 
 What the real Mara needs, when someone can model her: a human silhouette at 1.7 m, a head that reads as looking at the player, and no animation beyond standing and turning. A spoken-line indicator in the world is **not** needed, because her lines are already text in the page.
 

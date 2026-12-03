@@ -28,7 +28,7 @@ namespace Safehouse.Workshop.EditorTools
         private static readonly Color CasePanel = Hex("0d1a2b");
         private static readonly Color Screen = Hex("101d30");
         private static readonly Color Metal = Hex("4a5158");
-        private static readonly Color Mara = Hex("b8c6da");
+        private static readonly Color Mara = Hex("7f8fa6");
 
         [MenuItem("Safehouse/Build the Workshop blockout")]
         public static void Build()
@@ -125,14 +125,26 @@ namespace Safehouse.Workshop.EditorTools
 
         private static void BuildMara(Transform root)
         {
-            // A placeholder with her name on it, not a character. Her lines stay in
-            // the page, where a screen reader can read them.
-            var mara = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            mara.name = "Mara (placeholder)";
+            // A placeholder, not a character: a body and a head at human height, dim
+            // enough not to compete with the bench. Her lines stay in the page, where
+            // a screen reader can read them.
+            var mara = new GameObject("Mara (placeholder)");
             mara.transform.SetParent(root, false);
-            mara.transform.localPosition = new Vector3(-1.1f, 0.85f, 0.9f);
-            mara.transform.localScale = new Vector3(0.45f, 0.85f, 0.45f);
-            Paint(mara, Mara);
+            mara.transform.localPosition = new Vector3(-1.7f, 0f, 1.3f);
+
+            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            body.name = "Mara Body";
+            body.transform.SetParent(mara.transform, false);
+            body.transform.localPosition = new Vector3(0f, 0.67f, 0f);
+            body.transform.localScale = new Vector3(0.24f, 0.62f, 0.24f);
+            Paint(body, Mara);
+
+            var head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            head.name = "Mara Head";
+            head.transform.SetParent(mara.transform, false);
+            head.transform.localPosition = new Vector3(0f, 1.5f, 0f);
+            head.transform.localScale = new Vector3(0.23f, 0.26f, 0.23f);
+            Paint(head, Mara);
         }
 
         private static void BuildLights(Transform root)
