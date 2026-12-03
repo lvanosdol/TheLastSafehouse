@@ -57,6 +57,33 @@ Two kinds of refusal, and they are different sentences:
 - **"The processor does not go in the memory slots. It goes in the CPU socket."** — wrong place.
 - **"The cooler has nothing to sit on yet. Fit the processor first."** — right place, not yet possible.
 
+## Pictures of the parts
+
+The owner asked for each part to be pictured, "so they are familiar with what each part looks like when they get to the
+rebuild". There is no art pipeline and photographs would mean licensed assets, so the pictures are **schematic drawings
+written as inline SVG** in the page:
+
+| Part | The drawing |
+|---|---|
+| Processor | A square with a contact grid and one corner marked |
+| Memory | A long stick with its off-centre notch |
+| Cooler | A circle with fan blades over a square base |
+| Fan cable | A two-wire lead with a small header plug |
+| Motherboard | A board outline with socket, slots and a 24-pin edge |
+| SSD | A short M.2 stick with its notch and screw hole |
+| Power supply | A box with a fan grille and a rocker switch |
+| 24-pin cable | A wide two-row plug |
+| CPU power cable | A smaller four-plus-four plug |
+| Graphics card | A long card with a bracket and a fan |
+| Monitor cable | A plug with a D-shaped shell |
+| Peripherals | A keyboard and mouse silhouette |
+
+The same drawings appear in the **lesson's parts guide**, so the player meets each part's picture while learning its purpose
+and then recognises it on the bench. That is the whole point of adding them, and it means the lesson page changes too.
+
+For a screen reader the drawings are decorative — `aria-hidden` — because the part's name is already the button's text. Nobody
+has to interpret a picture to use the page.
+
 ## Picking up, and what lights up
 
 When a part is picked up:
@@ -93,11 +120,17 @@ They still come from the state, not from the order, and they still read like the
 | No SSD | POST: COMPLETE / STORAGE: NOT DETECTED / No boot device found. |
 | Monitor in the board port | POST: COMPLETE / MONITOR: NO SIGNAL |
 
-Mara explains each one, as now, and "Close the memory clips" / "Switch the power supply on" / "Press the power button" stay as they are.
+Mara explains **every** occurrence, not only the first of each kind — the owner's call. A player who hits the same refusal
+twice is telling you the first explanation did not land, so repeating it is the useful behaviour.
+
+"Close the memory clips" / "Switch the power supply on" / "Press the power button" stay as they are, and **pressing the
+power button is the only way to check a build**. There is no "check my answers" here: the lesson is to read the machine,
+not to ask it.
 
 ## Accessibility requirements, as acceptance criteria
 
-1. Every part and every place is a real button with a name that states its state.
+1. Every part and every place is a real button with a name that states its state, and every part carries a schematic drawing
+   that the reader ignores and the eye recognises.
 2. Nothing depends on colour, drag, or a pointer.
 3. Picking up, placing, refusing and returning are each announced once.
 4. Focus always lands somewhere sensible: first fitting place on pick-up, next part after placing.
@@ -122,12 +155,15 @@ The existing 31 build checks are rewritten rather than extended, because the int
 ## Migration
 
 - `prototype/assembly.html` is replaced in place; the page keeps its name, so the host, the links and `sync-prototype.sh` are untouched.
+- `prototype/lesson-1.html` gains the same drawings beside each part in its guide, so the pictures are learned before
+  they are needed. New stamp: `lesson page v7`.
 - The data model stays: parts, places, dependencies, diagnostics. Only the rendering and the interaction change.
 - The version stamp goes to `build page v7`.
 - When it lands, the playtest script's build steps are rewritten for the new interaction, and one run confirms them.
 
 ## Not in this redesign
 
-- Art. The case is CSS and labels; no models, no images.
+- Art beyond the part drawings. The case is CSS and labels; no models, no photographs, no image files — the drawings are
+  inline SVG so the page stays one file.
 - Sound.
 - Any change to the lesson page, the matching task, or the bench interaction in Unity.
