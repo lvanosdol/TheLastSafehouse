@@ -60,9 +60,13 @@ namespace Safehouse.Workshop.EditorTools
             Box(root, "Wall South", new Vector3(0f, 1.5f, -4f), new Vector3(8f, 3f, 0.1f), Wall);
             Box(root, "Wall East", new Vector3(4f, 1.5f, 0f), new Vector3(0.1f, 3f, 8f), Wall);
 
-            // Two pieces on the west, leaving a 1.1 m doorway at z = 1.5.
+            // Two pieces on the west, leaving a 1.1 m doorway at z = 1.5. The gap has
+            // a wall 60 cm behind it, so it reads as a way out without letting the
+            // player walk off the edge of the floor.
             Box(root, "Wall West A", new Vector3(-4f, 1.5f, -1.95f), new Vector3(0.1f, 3f, 4.1f), Wall);
             Box(root, "Wall West B", new Vector3(-4f, 1.5f, 3.15f), new Vector3(0.1f, 3f, 1.7f), Wall);
+            Box(root, "Wall Behind Doorway", new Vector3(-4.6f, 1.5f, 1.5f), new Vector3(0.1f, 3f, 1.5f), Wall);
+            Box(root, "Doorway Return", new Vector3(-4.3f, 1.5f, 1.5f), new Vector3(0.6f, 3f, 0.1f), Wall);
 
             Box(root, "Ceiling", new Vector3(0f, 3f, 0f), new Vector3(8f, 0.1f, 8f), Ceiling);
 
