@@ -59,7 +59,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .steps-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 0.5rem 1rem; background: #0a1626; border-bottom: 1px solid var(--line); }
 .steps-nav a { color: var(--ink); text-decoration: underline; }
 
-main { flex: 1; padding: 1.5rem; max-width: 52rem; width: 100%; margin: 0 auto; }
+main { flex: 1; padding: 1.5rem; max-width: 64rem; width: 100%; margin: 0 auto; }
 
 h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
 h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
@@ -68,25 +68,50 @@ p { margin: 0 0 0.9rem; max-width: 44rem; }
 .mara { border-left: 3px solid var(--line); padding-left: 0.9rem; color: var(--ink-dim); }
 .mara .speaker { display: block; color: var(--ink); font-weight: 600; }
 
-.board { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; }
-@media (max-width: 48rem) { .board { grid-template-columns: minmax(0, 1fr); } }
+.machine { display: grid; gap: 1rem; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: start; }
+.machine .region.bench { grid-column: 1 / -1; }
+@media (max-width: 40rem) { .machine { grid-template-columns: minmax(0, 1fr); } }
 
-.column { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; }
-.column h3 { margin: 0 0 0.6rem; font-size: 1rem; }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.region { background: var(--surface); border: 2px solid var(--line); border-radius: 8px; padding: 0.8rem; }
+.region h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.region.case { border: 6px solid #5d7497; border-radius: 14px; background: #0b1524; }
+.region.rear { border: 6px double #5d7497; border-radius: 14px; background: #0b1524; }
+.region.bench { border-style: dashed; }
+.region.bench.dragover { outline: 2px dashed var(--focus); outline-offset: 2px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.cards > li { min-width: 0; }
+
+.board-panel { border: 3px dashed #4f8a6a; border-radius: 6px; background: #10281f; padding: 0.6rem; margin-bottom: 0.7rem; }
+.board-panel.mounted { border-style: solid; }
+.board-panel h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.board-panel h4 span { font-weight: 400; color: var(--ink-dim); }
+.cards.board-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "eps sock mem" "fan top mem" "m2 pcie atx";
+}
+.cards.case-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "std" "psu"; }
+.cards.rear-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c"; }
+@media (max-width: 40rem) {
+  .cards.board-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eps" "sock" "top" "fan" "mem" "m2" "pcie" "atx"; }
+}
 
 .item, .slot {
-  font: inherit; width: 100%; text-align: left; padding: 0.55rem 0.7rem;
+  font: inherit; width: 100%; height: 100%; text-align: left; padding: 0.55rem 0.7rem;
   background: var(--surface-2); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 6px;
+  border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere;
 }
 .item { cursor: grab; }
-.item[aria-pressed="true"] { border-color: var(--focus); border-width: 2px; }
+.item[aria-pressed="true"] { border-color: var(--focus); border-width: 3px; font-weight: 600; }
 .item.used { display: none; }
-.slot { display: grid; gap: 0.2rem; cursor: pointer; }
+.slot { display: grid; gap: 0.2rem; cursor: pointer; align-content: start; }
 .slot .slot-name { font-weight: 600; }
-.slot .slot-filled { font-size: 0.95rem; color: var(--ink-dim); }
+.slot .slot-filled, .slot .slot-state { font-size: 0.95rem; color: var(--ink-dim); }
+.slot .slot-state:empty { display: none; }
 .slot.filled { border-color: var(--ok); border-left-width: 4px; }
+.slot.fits { border: 3px solid var(--ok); background: #17382a; }
+.slot.fits .slot-state { color: var(--ink); font-weight: 600; }
+.slot.waits { border: 2px dashed var(--focus); }
+.slot.dim { opacity: 0.6; border-style: dotted; }
 .slot.dragover { outline: 2px dashed var(--focus); outline-offset: 2px; }
 
 .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
@@ -104,7 +129,7 @@ p { margin: 0 0 0.9rem; max-width: 44rem; }
 .window-size { margin-left: 1.5rem; align-self: center; color: var(--ink-dim); font-size: 0.9rem; }
 .last-announcement { margin: 0; padding: 0.4rem 1rem; font-size: 0.85rem; color: var(--ink-dim); border-top: 1px solid var(--line); background: #0a1626; }
 
-button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible, .focus-moved:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -112,10 +137,15 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 @media (prefers-contrast: more) {
   :root { --bg: #000; --surface: #000; --surface-2: #141414; --ink: #fff; --ink-dim: #f2f2f2; --line: #fff; --focus: #ffff00; }
-  .column, .result, .topbar, .steps-nav, .last-announcement { border-color: var(--line); }
+  .region, .result, .topbar, .steps-nav, .last-announcement { border-color: var(--line); }
+  .slot.fits { background: #000; }
 }
 
-@media (forced-colors: active) { .column, .result { border: 1px solid CanvasText; } }
+@media (forced-colors: active) {
+  .region, .result { border: 1px solid CanvasText; }
+  .slot.fits { border: 4px solid Highlight; }
+  .slot.dim { opacity: 1; }
+}
   </style>
 </head>
 <body>
@@ -136,7 +166,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <a href="lesson-1.html">Lesson and practice</a>
     <a href="#parts">Parts on the bench</a>
     <a href="#build">The build</a>
-    <span class="build-stamp" aria-hidden="true">build page v5 · 2026-11-27</span>
+    <span class="build-stamp" aria-hidden="true">build page v9 · 2026-12-03</span>
     <span class="window-size" id="window-size" aria-hidden="true"></span>
   </nav>
 
@@ -150,15 +180,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <p class="mara" id="mara"><span class="speaker">Mara</span>
       Take your time. Everything you need is on the bench, and nothing here can be broken.</p>
 
-    <h2 id="parts">On the bench</h2>
-    <div class="board">
-      <section class="column" aria-labelledby="have-heading">
-        <h3 id="have-heading">What you have</h3>
-        <ul class="cards" id="pool"></ul>
+    <h2 id="machine-heading">The machine</h2>
+    <p>Pick a part up from the bench. The places that will take it say "fits". Press Enter on a place to
+      put the part in, or Escape to put it back. You can also drag a part with the mouse.</p>
+    <div class="machine">
+      <section class="region case" aria-labelledby="case-heading">
+        <h3 id="case-heading">Inside the case</h3>
+        <div class="board-panel" id="board-panel" role="group" aria-labelledby="board-heading">
+          <h4 id="board-heading">Motherboard <span id="board-status">on the bench, not mounted yet</span></h4>
+          <ul class="cards board-grid" id="region-board"></ul>
+        </div>
+        <ul class="cards case-grid" id="region-case"></ul>
       </section>
-      <section class="column" aria-labelledby="goes-heading">
-        <h3 id="goes-heading">Where it goes</h3>
-        <ul class="cards" id="targets"></ul>
+      <section class="region rear" aria-labelledby="rear-heading">
+        <h3 id="rear-heading">Rear of the case</h3>
+        <ul class="cards rear-grid" id="region-rear"></ul>
+      </section>
+      <section class="region bench" id="parts" aria-labelledby="bench-heading">
+        <h3 id="bench-heading">On the bench</h3>
+        <ul class="cards" id="pool"></ul>
       </section>
     </div>
 
@@ -221,19 +261,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   ];
 
   var TARGETS = [
-    { id: 'cpu-socket', name: 'CPU socket' },
-    { id: 'memory-slots', name: 'Memory slots' },
-    { id: 'cpu-top', name: 'Top of the processor' },
-    { id: 'fan-header', name: 'CPU fan header' },
-    { id: 'standoffs', name: 'Standoffs in the case' },
-    { id: 'm2-slot', name: 'M.2 slot' },
-    { id: 'psu-bay', name: 'Power supply bay' },
-    { id: 'board-power', name: '24-pin board power' },
-    { id: 'cpu-power', name: 'CPU power socket' },
-    { id: 'pcie-slot', name: 'PCIe slot' },
-    { id: 'gpu-port', name: 'Graphics card ports' },
-    { id: 'board-video', name: 'Motherboard video port' },
-    { id: 'desk', name: 'Case rear: mains, keyboard, mouse' }
+    { id: 'cpu-socket', name: 'CPU socket', region: 'board', area: 'sock' },
+    { id: 'memory-slots', name: 'Memory slots', region: 'board', area: 'mem' },
+    { id: 'cpu-top', name: 'Top of the processor', region: 'board', area: 'top' },
+    { id: 'fan-header', name: 'CPU fan header', region: 'board', area: 'fan' },
+    { id: 'standoffs', name: 'Standoffs in the case', region: 'case', area: 'std' },
+    { id: 'm2-slot', name: 'M.2 slot', region: 'board', area: 'm2' },
+    { id: 'pcie-slot', name: 'PCIe slot', region: 'board', area: 'pcie' },
+    { id: 'board-power', name: '24-pin board power', region: 'board', area: 'atx' },
+    { id: 'cpu-power', name: 'CPU power socket', region: 'board', area: 'eps' },
+    { id: 'psu-bay', name: 'Power supply bay', region: 'case', area: 'psu' },
+    { id: 'gpu-port', name: 'Graphics card ports', region: 'rear', area: 'a' },
+    { id: 'board-video', name: 'Motherboard video port', region: 'rear', area: 'b' },
+    { id: 'desk', name: 'Case rear: mains, keyboard, mouse', region: 'rear', area: 'c' }
   ];
 
   var placed = {};
@@ -270,27 +310,40 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
   }
 
-  // What the machine refuses, and why. Every message names the physical reason.
+  // What the machine refuses, and why. Every refusal is { kind, text, short }:
+  // kind 'taken' (occupied), 'wrong' (the part does not go there) or 'wait'
+  // (right place, not possible yet). `short` is the state-bearing label a
+  // place shows while a part is held.
   function refusal(itemId, targetId) {
     var item = itemById(itemId);
+    var lower = item.name.toLowerCase();
     var boardIn = inPlace('standoffs');
     var allowed = item.home === targetId || (item.id === 'monitor' && targetId === 'board-video');
 
-    if (inPlace(targetId)) return 'That place already has something in it.';
+    function wait(text, short) { return { kind: 'wait', text: text, short: short }; }
+
+    if (inPlace(targetId)) {
+      return { kind: 'taken', text: 'That place already has something in it.', short: 'already taken' };
+    }
 
     if (!allowed) {
-      return 'The ' + item.name.toLowerCase() + ' does not go there. It belongs in the ' +
-        nameOf(item.home).toLowerCase() + '.';
+      return {
+        kind: 'wrong',
+        text: 'The ' + lower + ' does not go in the ' + nameOf(targetId).toLowerCase() + '. It goes in the ' +
+          nameOf(item.home).toLowerCase() + '.',
+        short: 'does not take the ' + lower
+      };
     }
 
     if (targetId === 'memory-slots' && boardIn) {
-      return 'Memory goes in while the board is still on the bench. It is screwed into the case now.';
+      return wait('Memory goes in while the board is still on the bench. It is screwed into the case now.',
+        'needs the board back on the bench');
     }
     if (targetId === 'cpu-top' && !where('cpu')) {
-      return 'There is no processor in the socket. The cooler has nothing to sit on.';
+      return wait('The cooler has nothing to sit on yet. Fit the processor first.', 'needs the processor first');
     }
     if (targetId === 'fan-header' && !where('cooler')) {
-      return 'There is no cooler to plug in yet.';
+      return wait('There is no cooler to plug in yet. Fit the cooler first.', 'needs the cooler first');
     }
     if (targetId === 'standoffs') {
       var ready = [];
@@ -299,23 +352,24 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       if (!where('cooler')) ready.push('the cooler');
       if (!where('fan')) ready.push('the fan cable');
       if (ready.length) {
-        return 'The board is not ready to go in. It still needs ' + listNames(ready) + ' fitted on the bench.';
+        return wait('The board is not ready to go in. It still needs ' + listNames(ready) + ' fitted on the bench.',
+          'needs ' + listNames(ready) + ' first');
       }
     }
     if (targetId === 'm2-slot' && !boardIn) {
-      return 'The M.2 slot is underneath the board. Fit the board into the case first.';
+      return wait('The M.2 slot is underneath the board. Fit the board into the case first.', 'needs the board in the case first');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power' || targetId === 'pcie-slot' || targetId === 'board-video') && !boardIn) {
-      return 'The board is not in the case yet, so there is nothing there to connect.';
+      return wait('The board is not in the case yet, so there is nothing there to connect.', 'needs the board in the case first');
     }
     if ((targetId === 'board-power' || targetId === 'cpu-power') && !where('psu')) {
-      return 'There is no power supply in the case to run that cable from.';
+      return wait('There is no power supply in the case to run that cable from.', 'needs the power supply first');
     }
     if (targetId === 'gpu-port' && !where('gpu')) {
-      return 'There is no graphics card fitted. Its ports only exist once it is in the slot.';
+      return wait('There is no graphics card fitted. Its ports only exist once it is in the slot.', 'needs the graphics card first');
     }
     if (targetId === 'desk' && !where('psu')) {
-      return 'There is no power supply to run the mains cable to.';
+      return wait('There is no power supply to run the mains cable to.', 'needs the power supply first');
     }
 
     return null;
@@ -331,10 +385,10 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   }
 
   function place(itemId, targetId) {
-    var reason = refusal(itemId, targetId);
-    if (reason) {
-      mara(reason);
-      say(reason, true);
+    var refused = refusal(itemId, targetId);
+    if (refused) {
+      mara(refused.text);
+      say(refused.text, true);
       return;
     }
 
@@ -344,26 +398,77 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
     refresh();
     say(itemById(itemId).name + ' fitted to the ' + nameOf(targetId).toLowerCase() + '.');
+    focusAfterPlacing(itemId);
+  }
+
+  function focusAfterPlacing(itemId) {
+    var start = ITEMS.indexOf(itemById(itemId));
+    var order = ITEMS.slice(start + 1).concat(ITEMS.slice(0, start + 1));
+    for (var i = 0; i < order.length; i += 1) {
+      if (!where(order[i].id)) {
+        moveFocus(document.querySelector('.item[data-item="' + order[i].id + '"]'));
+        return;
+      }
+    }
+    moveFocus(document.getElementById('power'));
   }
 
   function removeFrom(targetId) {
+    var returned = null;
     Object.keys(placed).forEach(function (itemId) {
       if (placed[itemId] === targetId) {
         delete placed[itemId];
+        returned = itemId;
         say(itemById(itemId).name + ' taken back off the ' + nameOf(targetId).toLowerCase() + '.');
       }
     });
     refresh();
+    if (returned) moveFocus(document.querySelector('.item[data-item="' + returned + '"]'));
+  }
+
+  function putBack() {
+    if (!held) return;
+    var itemId = held;
+    held = null;
+    refresh();
+    say(itemById(itemId).name + ' put back on the bench.');
+    moveFocus(document.querySelector('.item[data-item="' + itemId + '"]'));
+  }
+
+  // Deferred so it runs after the click that triggered it has finished; the
+  // marker class keeps the ring visible even when the press was a mouse click.
+  function moveFocus(el) {
+    window.setTimeout(function () {
+      el.focus();
+      Array.prototype.forEach.call(document.querySelectorAll('.focus-moved'), function (x) { x.classList.remove('focus-moved'); });
+      el.classList.add('focus-moved');
+    }, 0);
   }
 
   function renderBoard() {
     var pool = document.getElementById('pool');
+    var bench = pool.parentNode;
+
+    // Dropping anywhere on the bench puts the part back.
+    bench.addEventListener('dragover', function (event) {
+      if (!held) return;
+      if (event.preventDefault) event.preventDefault();
+      bench.classList.add('dragover');
+    });
+    bench.addEventListener('dragleave', function () { bench.classList.remove('dragover'); });
+    bench.addEventListener('drop', function (event) {
+      bench.classList.remove('dragover');
+      if (!held) return;
+      if (event.preventDefault) event.preventDefault();
+      putBack();
+    });
 
     ITEMS.forEach(function (item) {
       var row = document.createElement('li');
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'item';
+      button.draggable = true;
       button.setAttribute('data-item', item.id);
       button.setAttribute('aria-pressed', 'false');
       button.textContent = item.name;
@@ -372,7 +477,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
       button.addEventListener('dragstart', function (event) {
         held = item.id;
-        button.setAttribute('aria-pressed', 'true');
+        refresh();
         if (event.dataTransfer) {
           event.dataTransfer.setData('text/plain', item.id);
           event.dataTransfer.effectAllowed = 'move';
@@ -380,18 +485,17 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       });
 
       button.addEventListener('dragend', function () {
-        held = null;
-        button.setAttribute('aria-pressed', 'false');
+        if (held === item.id) { held = null; refresh(); }
       });
 
       row.appendChild(button);
       pool.appendChild(row);
     });
 
-    var list = document.getElementById('targets');
-
     TARGETS.forEach(function (target) {
+      var list = document.getElementById('region-' + target.region);
       var row = document.createElement('li');
+      row.style.gridArea = target.area;
       var slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'slot';
@@ -405,8 +509,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       filled.className = 'slot-filled';
       filled.textContent = 'Empty';
 
+      var state = document.createElement('span');
+      state.className = 'slot-state';
+
       slot.appendChild(name);
       slot.appendChild(filled);
+      slot.appendChild(state);
 
       slot.addEventListener('click', function () {
         if (held) { place(held, target.id); return; }
@@ -432,30 +540,44 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       row.appendChild(slot);
       list.appendChild(row);
     });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && held) {
+        event.preventDefault();
+        putBack();
+      }
+    });
   }
 
   function pickUp(itemId) {
     if (held === itemId) {
-      held = null;
-      document.querySelector('.item[data-item="' + itemId + '"]').setAttribute('aria-pressed', 'false');
-      say(itemById(itemId).name + ' put back on the bench.');
+      putBack();
       return;
     }
 
     held = itemId;
+    refresh();
 
-    ITEMS.forEach(function (item) {
-      var button = document.querySelector('.item[data-item="' + item.id + '"]');
-      if (button) button.setAttribute('aria-pressed', item.id === itemId ? 'true' : 'false');
-    });
+    var fits = TARGETS.filter(function (target) { return !refusal(itemId, target.id); });
+    var name = itemById(itemId).name;
 
-    say(itemById(itemId).name + ' picked up. Choose where it goes, then press Enter.');
+    if (fits.length) {
+      say(name + ' picked up. It fits: ' + listNames(fits.map(function (t) { return t.name; })) +
+        '. Press Enter on a place to put it in, or Escape to put it back.');
+      moveFocus(document.querySelector('.slot[data-target="' + fits[0].id + '"]'));
+    } else {
+      say(name + ' picked up, but nothing will take it yet. Press Escape to put it back, or Tab to see why.');
+    }
   }
 
+  // Every place states its own state in its name, so the answer to "where does
+  // this go?" is in the text and never in the colour alone.
   function refresh() {
     ITEMS.forEach(function (item) {
       var button = document.querySelector('.item[data-item="' + item.id + '"]');
-      if (button) button.classList.toggle('used', Boolean(where(item.id)));
+      if (!button) return;
+      button.classList.toggle('used', Boolean(where(item.id)));
+      button.setAttribute('aria-pressed', held === item.id ? 'true' : 'false');
     });
 
     TARGETS.forEach(function (target) {
@@ -467,7 +589,28 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       slot.querySelector('.slot-filled').textContent = filled
         ? 'Fitted: ' + itemById(contents[0]).name
         : 'Empty';
+
+      var verdict = held ? refusal(held, target.id) : null;
+      var state = '';
+      var kind = '';
+
+      if (held) {
+        if (!verdict) { state = 'fits'; kind = 'fits'; }
+        else if (verdict.kind === 'wait') { state = verdict.short; kind = 'waits'; }
+        else { state = verdict.short; kind = 'dim'; }
+      }
+
+      slot.classList.toggle('fits', kind === 'fits');
+      slot.classList.toggle('waits', kind === 'waits');
+      slot.classList.toggle('dim', kind === 'dim');
+      slot.querySelector('.slot-state').textContent = state;
     });
+
+    var mounted = Boolean(inPlace('standoffs'));
+    document.getElementById('board-panel').classList.toggle('mounted', mounted);
+    document.getElementById('board-status').textContent = mounted
+      ? 'screwed into the case'
+      : 'on the bench, not mounted yet';
 
     var clips = document.getElementById('clips');
     clips.disabled = !where('ram') || clipsClosed;

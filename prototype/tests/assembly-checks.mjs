@@ -147,22 +147,106 @@ try {
       /Fitted:/.test(el.textContent) ? el.textContent.replace(/\s+/g, ' ').trim() : ''
     );
 
+  const slotText = (targetId) =>
+    page.$eval('.slot[data-target="' + targetId + '"]', (el) => el.textContent.replace(/\s+/g, ' ').trim());
+  const focusedAttr = () =>
+    page.evaluate(() => document.activeElement.getAttribute('data-target') || document.activeElement.getAttribute('data-item') || document.activeElement.id);
+  const escape = async () => { await page.keyboard.press('Escape'); await sleep(60); };
+
+  // ---- three regions; picking up lights the places that fit -------------
+
+  const regions = await page.evaluate(() => ({
+    caseSlots: document.querySelectorAll('.region.case .slot').length,
+    rearSlots: document.querySelectorAll('#region-rear .slot').length,
+    benchItems: document.querySelectorAll('.region.bench .item').length,
+    headings: ['case-heading', 'rear-heading', 'bench-heading'].map((id) => document.getElementById(id).textContent.trim()),
+  }));
+  check('Ten places in the case, three at the rear, twelve parts on the bench',
+    regions.caseSlots === 10 && regions.rearSlots === 3 && regions.benchItems === 12, JSON.stringify(regions));
+  check('The regions are named', regions.headings.join('|') === 'Inside the case|Rear of the case|On the bench', regions.headings.join('|'));
+
+  await pick('cpu');
+  check('Picking up moves focus to the first place that fits', (await focusedAttr()) === 'cpu-socket', await focusedAttr());
+  const marked = await page.evaluate(() => Array.from(document.querySelectorAll('.slot.fits')).map((el) => el.getAttribute('data-target')));
+  check('Exactly the CPU socket fits a processor', marked.join(',') === 'cpu-socket', marked.join(','));
+  check('A place that fits says so in words', /fits/.test(await slotText('cpu-socket')), await slotText('cpu-socket'));
+  check('A wrong place says what it does not take', /does not take the processor/.test(await slotText('memory-slots')), await slotText('memory-slots'));
+  check('The held part is marked pressed', await page.$eval('.item[data-item="cpu"]', (el) => el.getAttribute('aria-pressed') === 'true'));
+
+  await escape();
+  check('Escape puts the part back and focus returns to it', (await focusedAttr()) === 'cpu', await focusedAttr());
+  check('Nothing is marked once the part is back', (await page.$$('.slot.fits, .slot.waits, .slot.dim')).length === 0);
+
+  await pick('cooler');
+  check('A right place that is not ready says why, in words', /needs the processor first/.test(await slotText('cpu-top')), await slotText('cpu-top'));
+  await escape();
+
+  await pick('cpu');
+  await page.keyboard.press('Enter');
+  await sleep(100);
+  check('Enter on the focused place puts the part in', Boolean(await filled('cpu-socket')), await slotText('cpu-socket'));
+  check('Focus moves on to the next part on the bench', (await focusedAttr()) === 'ram', await focusedAttr());
+  await put('cpu-socket');
+  check('Pressing a filled place takes the part back off', (await filled('cpu-socket')) === '');
+
+  const dragged = await page.evaluate(() => {
+    const transfer = new DataTransfer();
+    const fire = (el, type) => el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    const item = document.querySelector('.item[data-item="cpu"]');
+    const slot = document.querySelector('.slot[data-target="cpu-socket"]');
+    fire(item, 'dragstart');
+    const lit = slot.classList.contains('fits');
+    fire(slot, 'dragover');
+    fire(slot, 'drop');
+    fire(item, 'dragend');
+    return { lit, filled: /Fitted:/.test(slot.textContent) };
+  });
+  check('Dragging lights the place and dropping puts the part in', dragged.lit && dragged.filled, JSON.stringify(dragged));
+  await put('cpu-socket');
+
+  const dropBack = await page.evaluate(() => {
+    const transfer = new DataTransfer();
+    const fire = (el, type) => el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    fire(document.querySelector('.item[data-item="ram"]'), 'dragstart');
+    fire(document.querySelector('.region.bench'), 'drop');
+    return document.querySelectorAll('.slot.fits, .slot.waits, .slot.dim').length;
+  });
+  check('Dropping a dragged part back on the bench puts it back', dropBack === 0, String(dropBack));
+
+  // ---- 950 px wide at 124% text -----------------------------------------
+
+  await page.setViewport({ width: 950, height: 700 });
+  await page.click('#text-larger');
+  await page.click('#text-larger');
+  await sleep(100);
+  await pick('board');
+  const overflow = await page.evaluate(() => ({
+    scale: document.documentElement.style.fontSize,
+    wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    clipped: Array.from(document.querySelectorAll('.slot, .item')).filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+  }));
+  check('No overflow at 950 px and 124% text', overflow.scale === '124%' && overflow.wide <= 0 && overflow.clipped === 0, JSON.stringify(overflow));
+  await escape();
+  await page.click('#text-smaller');
+  await page.click('#text-smaller');
+  await page.setViewport({ width: 800, height: 600 });
+
   // ---- what the machine refuses, and why -------------------------------
 
   await place('cooler', 'cpu-top');
-  check('A cooler cannot go on an empty socket', /no processor in the socket/i.test(await mara()), await mara());
-  check('The refusal reaches the assertive region', /no processor/i.test(await alertRegion()), await alertRegion());
+  check('A cooler cannot go on an empty socket', /nothing to sit on yet/i.test(await mara()), await mara());
+  check('The refusal reaches the assertive region', /nothing to sit on/i.test(await alertRegion()), await alertRegion());
   check('The refused part stays on the bench', (await filled('cpu-top')) === '');
+  await escape();
 
   await place('cpu', 'memory-slots');
-  check('A processor dropped on the memory slots is refused by name', /processor does not go there/i.test(await mara()), await mara());
+  check('A processor on the memory slots is refused by name',
+    /processor does not go in the memory slots/i.test(await mara()) && /goes in the cpu socket/i.test(await mara()), await mara());
+  await escape();
 
   await place('board', 'standoffs');
-  check(
-    'The board will not go in until it is ready',
-    /not ready to go in/i.test(await mara()) && /processor/i.test(await mara()),
-    await mara()
-  );
+  check('The board will not go in until it is ready', /not ready to go in/i.test(await mara()) && /processor/i.test(await mara()), await mara());
+  await escape();
 
   // ---- a full build, with the monitor in the wrong port ----------------
 
