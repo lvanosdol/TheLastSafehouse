@@ -194,7 +194,7 @@ re-export from **Files → Export** rather than the quick-export button.
 16. Select the model → **Inspector → Rig** tab → **Animation Type: Humanoid** → **Apply**. Without this, no humanoid animation will
     ever play on her.
 17. Open the **Animation** tab on the same file: the idle clip should be listed. Select it, tick **Loop Time**, **Apply**.
-18. Select the model in the Project panel and drag it into the **Scene**. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
+18. Select **the Mixamo file**, not the MakeHuman export — the Mixamo one carries the mesh, the skeleton and the idle in one. Drag it into the **Scene**, and delete any other Mara from the Hierarchy so there is only one. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
     the bench.
 19. Check her height: with the object selected, the capsule/spine should reach about **1.78** on the Y axis. If she is 10× too big,
     MakeHuman exported in decimetres — set **Model Import Settings → Scale Factor** to `0.1` and **Apply**.
@@ -244,6 +244,7 @@ re-export from **Files → Export** rather than the quick-export button.
 | The import takes forever, or Unity hangs | A very dense mesh. Re-export at a lower subdivision in MakeHuman |
 | Warnings: `Mesh … has no normals. Recalculating normals.` | MakeHuman exports without normals; Unity computes them. Harmless unless the shading looks faceted | Set **Model → Normals: Calculate** and Apply, or recalculate in Blender with **Shift+N** and re-export |
 | Stray **cubes or thin shapes at her joints** | MakeHuman helper geometry, never meant to be drawn | Delete those meshes under the model in the Project panel |
+| **Two Maras** in the room, one in a T-pose | Both the MakeHuman export and the Mixamo download are in the Scene. The Mixamo file carries the mesh, the skeleton and the idle; the MakeHuman one is superseded | Delete the one without an Animator **from the Hierarchy** — the file can stay in the Project folder as the backup |
 | She arrives as **six or seven meshes** | Normal: body, hair, brows, lashes, eyes, clothing | Nothing to fix. The Humanoid rig is set on the model; the material fix is per material |
 | The **asset downloader** inside MakeHuman does nothing | The asset repository is offline (October 2026) | Use the community bundle zip, which carries the assets |
 
