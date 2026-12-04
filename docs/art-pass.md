@@ -69,6 +69,30 @@ like a sheet of paper, and the bench is the only metallic surface at eye level, 
 
 Reduced-motion players get nothing extra: lighting does not animate.
 
+## Post-processing, in plain terms
+
+"Post" means after: the scene is drawn first, and then the picture of it is edited before it reaches the screen — like a
+photo filter, applied to every frame rather than to one photograph. Nothing in the room changes, only the image of it.
+
+| Effect | What it does | Verdict here |
+|---|---|---|
+| Tonemapping | Compresses brightness so the image looks photographed rather than computed | **Yes.** The single biggest improvement to flat lighting |
+| Bloom | Bright areas glow slightly, as a lens does | **Yes, gently** — indicators and the monitor feel physical |
+| Vignette | Darkens the frame's corners | **Yes, lightly** — it moves the eye to the bench |
+| Colour grading | Shifts the whole palette's warmth and contrast | **Yes** — turns colours into a mood |
+| Ambient occlusion | Darkens where surfaces meet | **Yes if it costs nothing** — stops boxes looking like they float |
+| Anti-aliasing | Smooths jagged edges | **Yes.** Unsmoothed 90° walls are the classic unfinished look |
+| Depth of field | Blurs what is out of focus | **No** — it would blur the bench the player is learning to look at |
+| Motion blur | Smears movement | **No** — a vestibular trigger, and this project bans motion without an equivalent |
+| Chromatic aberration, film grain | Simulated lens and film faults | **No** — less legible for no gain in the story |
+
+**The rule that makes the choices:** post-processing may change how the room *feels*, and may not change what the player can
+*read*. A vignette that hides the edge of the screen, a blur that softens a label, or motion that cannot be switched off all
+fail that rule. Every effect must be removable, and the scene must stand up with the volume disabled.
+
+It costs a Global Volume object and one profile asset, and it comes **after** lighting, because it enhances a picture rather
+than fixes one.
+
 ## Mara
 
 She is a **placeholder figure in this pass**: a body and a head, 1.7 m tall and half a metre wide, at `(-1.7, 0, 1.3)`, in a muted colour so she does not out-shout the bench. No dialogue is attached to her in the world — her lines stay in the page, which is where a screen reader can read them.
