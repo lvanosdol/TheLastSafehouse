@@ -141,16 +141,97 @@ with the sweater, because it is the largest shape and the one that reads.
 
 The order matters: body first, clothes second, face last. A realistic face on a badly dressed body still reads as a placeholder.
 
-## Getting it into the room
+## Build her, step by step, in this order
 
-1. Download the character as **FBX for Unity**, and an idle animation as FBX.
-2. Drag both into `Assets/Art/Mara/`. Unity imports the model with its rig.
-3. Select the model → **Rig** tab → **Animation Type: Humanoid** → **Apply**. This is what lets any humanoid animation work on it.
-4. Select the animation → **Rig: Humanoid** → **Apply**, then drag it onto the character in the scene.
-5. **Materials:** Mixamo ships built-in-shader materials. Select each material and change **Shader** to
-   `Universal Render Pipeline/Lit`, then set the base colour. Pink materials mean this step was missed.
-6. Scale her to **1.7 m**, place her at `(-1.7, 0, 1.3)` facing the bench, and add an **Animator** playing the idle.
-7. Delete `Mara (placeholder)` from `Workshop (blockout)`.
+Six phases. Do them in order and stop at the end of each one: every phase ends with something you can look at, and a phase that
+fails is cheaper to fix before the next one starts.
+
+**Time, honestly:** phase 1 is an evening, phase 2 is an hour, phase 3 is an hour, and phases 4–5 are the ones that never quite
+finish. The primitives version stays in the room until phase 4 passes, so the game is never waiting on this.
+
+### Phase 1 — The body (MakeHuman)
+
+1. Download **MakeHuman** from `makehumancommunity.org` and install it. Free, no account.
+2. Open it. You get a naked human in the middle of the screen, and tabs on the left: *Modelling*, *Geometries*, *Materials*.
+3. **Modelling → Main**: set **Gender** to the female end, **Age** to about 0.5, and **Muscle** low.
+4. **Modelling → Measure**: set **Height** to **1.78 m**. This is the one number that has to be right; everything else is taste.
+5. **Modelling → Proportions**: slim her — **Body Proportions** toward the lower end, **Weight** low.
+6. **Modelling → Face**: she needs a face that reads at two metres, which is mostly the jaw and the brow. Small changes; stop before
+   she looks like a different person.
+7. **Geometries → Clothes / Hair**: pick the nearest approximations — trousers, a top, boots. They will not be her clothes. That is
+   expected; this phase is the body.
+8. **Files → Save** your character (`.mhm`) so you can come back and change one slider later.
+9. **Files → Export → Mesh**: format **FBX**, and leave the scale at 1. Tick nothing else. Save as `mara_body.fbx`.
+
+**You should see:** a file `mara_body.fbx` on disk, and in MakeHuman a 1.78 m woman standing in a T-pose. If she is not in a T-pose,
+re-export from **Files → Export** rather than the quick-export button.
+
+### Phase 2 — The rig and an idle (Mixamo)
+
+10. Sign in at `mixamo.com` with a free Adobe account.
+11. Click **Upload Character**, choose `mara_body.fbx`, and wait. Mixamo looks for a skeleton; if it cannot find one it offers to
+    place markers by hand — put them at wrists, elbows, knees, groin and chin.
+12. It shows your character rigged. **Do not** pick one of Mixamo's animations yet: click **Find Animations**, search `idle`, and
+    pick one that stands still and breathes. Nothing that walks, gestures or folds arms — she is listening, not performing.
+13. Set **Format: FBX Binary**, **Skin: With Skin**, **Frames per second: 30**, **Keyframe Reduction: none**.
+14. Download. You get one FBX containing the mesh, the skeleton and the animation.
+
+**You should see:** a single `.fbx` file a few megabytes in size, and in the Mixamo preview your character standing and breathing.
+
+### Phase 3 — Into the room (Unity)
+
+15. In Unity, create `Assets/Art/Mara/` and drag the FBX in. Wait for the import spinner.
+16. Select the model → **Inspector → Rig** tab → **Animation Type: Humanoid** → **Apply**. Without this, no humanoid animation will
+    ever play on her.
+17. Open the **Animation** tab on the same file: the idle clip should be listed. Select it, tick **Loop Time**, **Apply**.
+18. Select the model in the Project panel and drag it into the **Scene**. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
+    the bench.
+19. Check her height: with the object selected, the capsule/spine should reach about **1.78** on the Y axis. If she is 10× too big,
+    MakeHuman exported in decimetres — set **Model Import Settings → Scale Factor** to `0.1` and **Apply**.
+20. **Materials:** expand the imported model in the Project panel. Each material will be **pink**. Select each one and change
+    **Shader** to `Universal Render Pipeline/Lit`. Then set the base colours from `docs/art-pass.md`.
+21. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
+    idle clip into it as the default state. Select the model in the Scene and drag `MaraIdle` onto it — Unity adds an **Animator**.
+22. Press **Play**. She should be breathing.
+
+**You should see:** a person, not a pink statue, standing still and breathing, at the left of the bench.
+
+### Phase 4 — The check that decides whether she stays
+
+23. Play, walk to the bench, and look left. Ask three things:
+    - Does she read as **a person** at two metres?
+    - Does she **stand on the floor**, not sunk into it or hovering?
+    - Does she **face the bench**, not the wall behind her?
+24. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
+25. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
+26. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
+    placeholder that reads correctly beats a model that does not.
+
+### Phase 5 — Her, rather than a mannequin (later, when it is worth it)
+
+27. **The sweater first.** It is the largest shape and the one the eye catches: a long open black layer over a white tee. Model it in
+    Blender over her existing mesh, or buy a clothing asset and fit it.
+28. **Then the boots**, because they change her posture and how she stands.
+29. **Then hair** — a messy bun with loose strands — and the **glasses**, which are the smallest and most characterful detail and the
+    one that will still read in a small window.
+30. Every asset added gets its source and licence written into `docs/art-pass.md` before it goes in the scene.
+
+### Phase 6 — Undoing any of it
+
+31. Delete the model from the Scene, or disable it. The lesson, the trigger and the pages do not depend on her.
+32. To get the primitives version back: delete `Workshop (blockout)`, then **Safehouse → Build the Workshop blockout**. She is rebuilt
+    with it, at 1.78 m, to the brief.
+
+### When it goes wrong
+
+| What you see | What it is |
+|---|---|
+| She is **pink** | Materials still on a built-in shader. Phase 3, step 20 |
+| She **slides without animating**, or stands in a T-pose | Rig is not **Humanoid**, or the Animator has no clip. Phase 3, steps 16 and 21 |
+| She is **10× too big or tiny** | MakeHuman's decimetres. Scale Factor `0.1`. Phase 3, step 19 |
+| She is **knee-deep in the floor** | Her pivot is not at her feet. Move her up until the boots touch `y = 0` |
+| She **faces the wall** | Rotation `(0, 0, 0)` faces +Z, which is the bench. Check the import's forward axis |
+| The import takes forever, or Unity hangs | A very dense mesh. Re-export at a lower subdivision in MakeHuman |
 
 ## What she does not need
 
