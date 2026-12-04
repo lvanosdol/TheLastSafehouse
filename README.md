@@ -18,6 +18,8 @@ A 3D, story-driven IT and networking learning game for adult beginners. Seven ch
 | `docs/workshop-walkthrough.md` | Beginner walkthrough: the Workshop scene, walking, and the bench opening the lesson, one step at a time |
 | `docs/webview-evaluation.md` | Why texture-based webviews cannot be read, what each alternative costs, and the test that decides |
 | `docs/phase2-vertical-slice.md` | The Phase 2 plan: nine tasks with acceptance criteria for Chapter 1 Lesson 1 |
+| `docs/character-mara.md` | How Mara looks: the sheet to fill in, where a model can come from, and the steps to put it in the room |
+| `docs/art-pass.md` | The Workshop art direction: story, dimensions, surfaces, props, lighting, post-processing |
 | `docs/rebuild-redesign.md` | Plan for replacing the rebuild's two-column board with a machine you put parts into |
 | `docs/handoff-phase2.md` | Self-contained brief for starting the vertical slice in a fresh task |
 | `docs/unity-setup.md` | Install walkthrough, UnityWebBrowser steps, and free browser-component options |
