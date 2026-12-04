@@ -159,7 +159,7 @@ finish. The primitives version stays in the room until phase 4 passes, so the ga
    are the other live source: `github.com/makehumancommunity/makehuman/releases`.
 2. Unzip it anywhere outside `Program Files` (it writes its settings next to itself), and run `makehuman.exe`.
 3. Open it. You get a naked human in the middle of the screen, and tabs on the left: *Modelling*, *Geometries*, *Materials*.
-3. **Modelling → Main**: set **Gender** to the female end, **Age** to about 0.5, and **Muscle** low.
+4. **Modelling → Main**: set **Gender** to the female end, **Age** to about 0.5, and **Muscle** low.
 5. **Modelling → Measure**: set **Height** to **1.78 m**. This is the one number that has to be right; everything else is taste.
 6. **Modelling → Proportions**: slim her — **Body Proportions** toward the lower end, **Weight** low.
 7. **Modelling → Face**: she needs a face that reads at two metres, which is mostly the jaw and the brow. Small changes; stop before
@@ -242,6 +242,10 @@ re-export from **Files → Export** rather than the quick-export button.
 | She is **knee-deep in the floor** | Her pivot is not at her feet. Move her up until the boots touch `y = 0` |
 | She **faces the wall** | Rotation `(0, 0, 0)` faces +Z, which is the bench. Check the import's forward axis |
 | The import takes forever, or Unity hangs | A very dense mesh. Re-export at a lower subdivision in MakeHuman |
+| Warnings: `Mesh … has no normals. Recalculating normals.` | MakeHuman exports without normals; Unity computes them. Harmless unless the shading looks faceted | Set **Model → Normals: Calculate** and Apply, or recalculate in Blender with **Shift+N** and re-export |
+| Stray **cubes or thin shapes at her joints** | MakeHuman helper geometry, never meant to be drawn | Delete those meshes under the model in the Project panel |
+| She arrives as **six or seven meshes** | Normal: body, hair, brows, lashes, eyes, clothing | Nothing to fix. The Humanoid rig is set on the model; the material fix is per material |
+| The **asset downloader** inside MakeHuman does nothing | The asset repository is offline (October 2026) | Use the community bundle zip, which carries the assets |
 
 ## What she does not need
 
