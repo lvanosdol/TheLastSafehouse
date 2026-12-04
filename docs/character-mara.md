@@ -225,7 +225,7 @@ re-export from **Files → Export** rather than the quick-export button.
     - Does she **face the bench**, not the wall behind her?
 28. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
 29. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
-30. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
+30. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)` — the stand-in is there only until a real character is in the room, and two figures at the same spot is one too many. The builder now **skips the placeholder whenever a skinned character is already in the scene**, so rebuilding the blockout no longer puts her back. **If it fails, stop and keep the primitives**: a
     placeholder that reads correctly beats a model that does not.
 
 ### Phase 5 — Her, rather than a mannequin (later, when it is worth it)

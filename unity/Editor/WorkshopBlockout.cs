@@ -181,6 +181,14 @@ namespace Safehouse.Workshop.EditorTools
 
         private static void BuildMara(Transform root)
         {
+            // If a real character has been imported, the stand-in is not wanted: rebuilding
+            // the blockout must not put a capsule back beside her.
+            if (Object.FindAnyObjectByType<SkinnedMeshRenderer>() != null)
+            {
+                Debug.Log("[WorkshopBlockout] A skinned character is already in the scene, so Mara's placeholder was skipped.");
+                return;
+            }
+
             // Primitive stand-in for the decided design: 1.78 m, slim, brown hair in a
             // messy bun, heavy black glasses, jeans and a white tee under a long open
             // black sweater, black knee-high boots. A silhouette to judge in the room,
