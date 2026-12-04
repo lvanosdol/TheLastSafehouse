@@ -28,18 +28,22 @@ namespace Safehouse.Workshop.EditorTools
             public readonly Color Colour;
             public readonly float Metallic;
             public readonly float Smoothness;
+            public readonly bool Specular;
 
-            public Surface(Color colour, float metallic, float smoothness)
+            public Surface(Color colour, float metallic, float smoothness, bool specular = true)
             {
                 Colour = colour;
                 Metallic = metallic;
                 Smoothness = smoothness;
+                Specular = specular;
             }
         }
 
-        private static readonly Surface Floor = new Surface(Hex("23272d"), 0f, 0.18f);
-        private static readonly Surface Wall = new Surface(Hex("1a1f26"), 0f, 0.06f);
-        private static readonly Surface Ceiling = new Surface(Hex("151a20"), 0f, 0.04f);
+        // Concrete: no sheen at all. Smoothness near zero and the specular
+        // highlight switched off, or a bright fill light turns the floor to plastic.
+        private static readonly Surface Floor = new Surface(Hex("262a30"), 0f, 0.02f, false);
+        private static readonly Surface Wall = new Surface(Hex("1a1f26"), 0f, 0.04f, false);
+        private static readonly Surface Ceiling = new Surface(Hex("151a20"), 0f, 0.02f, false);
         private static readonly Surface Bench = new Surface(Hex("464d55"), 0.65f, 0.32f);
         private static readonly Surface Case = new Surface(Hex("171b20"), 0.35f, 0.42f);
         private static readonly Surface CasePanel = new Surface(Hex("0d1a2b"), 0.2f, 0.62f);
@@ -182,12 +186,12 @@ namespace Safehouse.Workshop.EditorTools
 
             var fill = new GameObject("Bench Fill Light");
             fill.transform.SetParent(root, false);
-            fill.transform.localPosition = new Vector3(0f, 2.2f, 1.6f);
+            fill.transform.localPosition = new Vector3(0f, 2.6f, 1.6f);
 
             var fillLight = fill.AddComponent<Light>();
             fillLight.type = LightType.Point;
-            fillLight.intensity = 1.4f;
-            fillLight.range = 4f;
+            fillLight.intensity = 1.1f;
+            fillLight.range = 5.5f;
             fillLight.color = Hex("cfd8e8");
         }
 
@@ -219,6 +223,9 @@ namespace Safehouse.Workshop.EditorTools
             if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", surface.Metallic);
             if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", surface.Smoothness);
             else if (material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness", surface.Smoothness);
+
+            // URP Lit has a specular-highlight switch; concrete never has one.
+            if (material.HasProperty("_SpecularHighlights")) material.SetFloat("_SpecularHighlights", surface.Specular ? 1f : 0f);
 
             renderer.sharedMaterial = material;
         }

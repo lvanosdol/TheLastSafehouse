@@ -42,9 +42,9 @@ are numbers rather than assets. The builder sets all of these, so the table and 
 
 | Surface | Colour | Metallic | Smoothness | Reads as |
 |---|---|---|---|---|
-| Floor | `#23272d` | 0.00 | 0.18 | worn concrete with a little sheen |
-| Walls | `#1a1f26` | 0.00 | 0.06 | painted plaster, flat |
-| Ceiling | `#151a20` | 0.00 | 0.04 | darker than the walls, so the room has a top |
+| Floor | `#262a30` | 0.00 | 0.02, **specular off** | worn concrete, no sheen at all |
+| Walls | `#1a1f26` | 0.00 | 0.04, specular off | painted plaster, flat |
+| Ceiling | `#151a20` | 0.00 | 0.02, specular off | darker than the walls, so the room has a top |
 | Bench top and apron | `#464d55` | 0.65 | 0.32 | brushed steel |
 | Legs, brackets, plugs | `#4a5158` | 0.80 | 0.30 | bare metal |
 | Case shell | `#171b20` | 0.35 | 0.42 | black anodised |
@@ -53,13 +53,18 @@ are numbers rather than assets. The builder sets all of these, so the table and 
 | Mara (placeholder) | `#7f8fa6` | 0.00 | 0.12 | cloth, deliberately quiet |
 | Ambient light | `#2b3240` | — | — | dark corners, not black ones |
 
+**Concrete has no sheen.** The first pass gave the floor 0.18 smoothness and the owner's verdict was that it looked shiny —
+correct: a bright fill light close to a slightly glossy floor reads as plastic. It is at 0.02 with the specular highlight
+switched off, and the fill light was lifted from 2.2 m to 2.6 m and dimmed, so it stops pooling on the floor.
+
 Two of these are load-bearing for reading the room: the floor is **darker than the walls are light**, which stops it looking
 like a sheet of paper, and the bench is the only metallic surface at eye level, which is why the eye finds it.
 
 ## Lighting
 
 1. **Key**: one directional light, 45° down, slightly warm (`#fff4e0`), shadows on.
-2. **Fill**: one point light over the bench, cool and dim, so the case is readable from the player's side.
+2. **Fill**: one point light over the bench at 2.6 m, cool and dim (intensity 1.1, range 5.5), so the case is readable
+   from the player's side without pooling on the floor.
 3. **Ambient**: a low flat ambient, not black — an unlit corner in a learning game reads as a bug.
 
 Reduced-motion players get nothing extra: lighting does not animate.
