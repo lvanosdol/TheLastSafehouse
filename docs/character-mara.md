@@ -136,7 +136,7 @@ is dated and mostly generic; hair is its weakest area. Those three details are m
 1. **MakeHuman now**, to get a realistic body at 1.78 m in the room, wearing approximations of her clothes. It is free, it takes an
 evening, and it teaches you what a character pipeline actually involves.
 2. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
-3. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
+4. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
 with the sweater, because it is the largest shape and the one that reads.
 
 The order matters: body first, clothes second, face last. A realistic face on a badly dressed body still reads as a placeholder.
@@ -151,20 +151,30 @@ finish. The primitives version stays in the room until phase 4 passes, so the ga
 
 ### Phase 1 — The body (MakeHuman)
 
-1. Download **MakeHuman** from `makehumancommunity.org` and install it. Free, no account.
-2. Open it. You get a naked human in the middle of the screen, and tabs on the left: *Modelling*, *Geometries*, *Materials*.
+1. **Download the community bundle**, not a bare installer:
+   `https://files.makehumancommunity.org/releases/makehuman-community-1.3.0-windows.zip` (about 325 MB). Free, no account.
+   The bundle is the right one because **the asset repository went offline in October 2026** — the in-app asset downloader points
+   at it — while the bundle carries the clothes and hair inside the zip. The project's own notice: *"the forum and the asset repo is
+   likely to be down for some time … the static site with the asset packs and the github repos are still online."* GitHub releases
+   are the other live source: `github.com/makehumancommunity/makehuman/releases`.
+2. Unzip it anywhere outside `Program Files` (it writes its settings next to itself), and run `makehuman.exe`.
+3. Open it. You get a naked human in the middle of the screen, and tabs on the left: *Modelling*, *Geometries*, *Materials*.
 3. **Modelling → Main**: set **Gender** to the female end, **Age** to about 0.5, and **Muscle** low.
-4. **Modelling → Measure**: set **Height** to **1.78 m**. This is the one number that has to be right; everything else is taste.
-5. **Modelling → Proportions**: slim her — **Body Proportions** toward the lower end, **Weight** low.
-6. **Modelling → Face**: she needs a face that reads at two metres, which is mostly the jaw and the brow. Small changes; stop before
+5. **Modelling → Measure**: set **Height** to **1.78 m**. This is the one number that has to be right; everything else is taste.
+6. **Modelling → Proportions**: slim her — **Body Proportions** toward the lower end, **Weight** low.
+7. **Modelling → Face**: she needs a face that reads at two metres, which is mostly the jaw and the brow. Small changes; stop before
    she looks like a different person.
-7. **Geometries → Clothes / Hair**: pick the nearest approximations — trousers, a top, boots. They will not be her clothes. That is
+8. **Geometries → Clothes / Hair**: pick the nearest approximations — trousers, a top, boots. They will not be her clothes. That is
    expected; this phase is the body.
-8. **Files → Save** your character (`.mhm`) so you can come back and change one slider later.
-9. **Files → Export → Mesh**: format **FBX**, and leave the scale at 1. Tick nothing else. Save as `mara_body.fbx`.
+9. **Files → Save** your character (`.mhm`) so you can come back and change one slider later.
+10. **Files → Export → Mesh**: format **FBX**, and leave the scale at 1. Tick nothing else. Save as `mara_body.fbx`.
 
 **You should see:** a file `mara_body.fbx` on disk, and in MakeHuman a 1.78 m woman standing in a T-pose. If she is not in a T-pose,
 re-export from **Files → Export** rather than the quick-export button.
+
+> **The other free route: MPFB2.** The same project ships as a **Blender** extension, actively maintained, and it is where you
+> would model her sweater, boots, hair and glasses anyway. It needs Blender (free) and the assets from the static site's asset packs.
+> Choose it if you would rather learn one program than two; choose the bundle above if you want a body in the room tonight.
 
 ### Phase 2 — The rig and an idle (Mixamo)
 
