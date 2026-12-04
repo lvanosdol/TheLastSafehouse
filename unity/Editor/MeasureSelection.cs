@@ -32,6 +32,17 @@ namespace Safehouse.Workshop.EditorTools
                 return;
             }
 
+            // One line per renderer first: when a model measures 20 m deep, the
+            // culprit is one child mesh sitting somewhere it should not be, and
+            // its name is worth more than the total.
+            foreach (var renderer in renderers)
+            {
+                var own = renderer.bounds;
+                Debug.Log(
+                    $"[Measure]   {renderer.name}: {own.size.x:0.00} x {own.size.y:0.00} x {own.size.z:0.00} m, " +
+                    $"y from {own.min.y:0.00} to {own.max.y:0.00}");
+            }
+
             var bounds = renderers[0].bounds;
             for (var i = 1; i < renderers.Length; i += 1)
                 bounds.Encapsulate(renderers[i].bounds);
