@@ -68,6 +68,7 @@ namespace Safehouse.Workshop.EditorTools
             BuildMonitor(root.transform);
             BuildPeripherals(root.transform);
             BuildMara(root.transform);
+            BuildProps(root.transform);
             BuildLights(root.transform);
 
             // Low flat ambient, so the corners are dark without being black.
@@ -169,6 +170,29 @@ namespace Safehouse.Workshop.EditorTools
             head.transform.localPosition = new Vector3(0f, 1.5f, 0f);
             head.transform.localScale = new Vector3(0.23f, 0.26f, 0.23f);
             Paint(head, Mara);
+        }
+
+        private static void BuildProps(Transform root)
+        {
+            // Nothing here is within reach of the player's walk from the door to the
+            // bench: a prop that blocks the approach would break the slice.
+            var shelf = new Surface(Hex("33383f"), 0.6f, 0.28f);
+            var board = new Surface(Hex("e8ebf0"), 0f, 0.15f, false);
+            var tray = new Surface(Hex("2b3037"), 0.5f, 0.3f);
+
+            // Ceiling fixture, so the light has somewhere to come from.
+            Box(root, "Light Fixture", new Vector3(0f, 2.94f, 1.6f), new Vector3(0.5f, 0.08f, 0.5f), shelf);
+
+            // Wall shelf on the east side, with two parts boxes on it.
+            Box(root, "Shelf", new Vector3(3.86f, 1.5f, -1f), new Vector3(0.22f, 0.04f, 1.2f), shelf);
+            Box(root, "Parts Box A", new Vector3(3.84f, 1.62f, -0.75f), new Vector3(0.16f, 0.2f, 0.24f), tray);
+            Box(root, "Parts Box B", new Vector3(3.84f, 1.58f, -1.3f), new Vector3(0.16f, 0.12f, 0.3f), tray);
+
+            // Whiteboard on the wall behind the bench: a workshop has one.
+            Box(root, "Whiteboard", new Vector3(0f, 1.6f, 3.93f), new Vector3(1.2f, 0.8f, 0.03f), board);
+
+            // Tool tray on the bench, left of the case, behind the keyboard.
+            Box(root, "Tool Tray", new Vector3(-0.6f, 1.07f, 1.85f), new Vector3(0.3f, 0.04f, 0.2f), tray);
         }
 
         private static void BuildLights(Transform root)

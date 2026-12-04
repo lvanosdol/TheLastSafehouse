@@ -77,12 +77,17 @@ What the real Mara needs, when someone can model her: a human silhouette at 1.7 
 
 ## Order of work
 
-1. **Blockout** — `unity/Editor/WorkshopBlockout.cs`, one menu item, real dimensions, flat materials. Done when the room reads correctly from the player's eye.
-2. **Materials** — done in the blockout pass with metallic and smoothness numbers, so a rebuild produces the whole look.
-   Textures come later, and only if the flat surfaces still read as flat on a real monitor.
-3. **Props** — the case's side panel, cables on the bench, a tool tray. These are what make it a workshop.
-4. **Mara** — placeholder capsule now; a modelled figure when there is one.
-5. **Lighting** — the three lights above, then a post-process volume to match the page's contrast.
+| Step | State | What it covers |
+|---|---|---|
+| 1. Blockout | **Done** | `unity/Editor/WorkshopBlockout.cs` builds the room, bench legs, case, monitor, peripherals and Mara at these numbers |
+| 2. Materials | **Done** | Metallic and smoothness in the builder; concrete is matte with its specular highlight off |
+| 3. Props | **Done, first pass** | Ceiling fixture, wall shelf with two parts boxes, a whiteboard behind the bench, a tool tray on it |
+| 4. Mara | **Placeholder in place** | A body and a head at 1.7 m, half a metre wide, muted. A modelled figure replaces her when there is one |
+| 5. Lighting | **First pass** | Key directional plus a calm fill at 2.6 m, low ambient. No post-processing volume yet |
+| 6. Textures | **Not started** | Only if the flat surfaces still read as flat on a real monitor |
+
+Each step so far is one menu item (**Safehouse → Build the Workshop blockout**), so the whole look comes back after
+deleting `Workshop (blockout)`. That is deliberate: a look assembled by hand is a look nobody can rebuild.
 
 ## Where art comes from
 
@@ -97,6 +102,7 @@ What the real Mara needs, when someone can model her: a human silhouette at 1.7 
 
 ## What this pass does not do
 
-- It does not make the room final. It makes it *correct*.
+- It does not make the room final. It makes it *correct* — and now furnished with the flat-coloured props listed above.
+- It does not add a modelled Mara, textures, or a post-processing volume.
 - It does not touch the pages, the lesson, or the rebuild.
 - It does not add sound.
