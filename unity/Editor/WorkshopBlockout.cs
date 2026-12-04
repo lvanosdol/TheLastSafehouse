@@ -50,6 +50,10 @@ namespace Safehouse.Workshop.EditorTools
         private static readonly Surface Screen = new Surface(Hex("0b1524"), 0.1f, 0.55f);
         private static readonly Surface Metal = new Surface(Hex("4a5158"), 0.8f, 0.3f);
         private static readonly Surface Mara = new Surface(Hex("7f8fa6"), 0f, 0.12f);
+        private static readonly Surface Rubble = new Surface(Hex("3b3a37"), 0f, 0.05f, false);
+        private static readonly Surface Patch = new Surface(Hex("2e333a"), 0f, 0.05f, false);
+        private static readonly Surface Conduit = new Surface(Hex("5a4a3c"), 0.55f, 0.35f);
+        private static readonly Surface Tarp = new Surface(Hex("3d4a5a"), 0f, 0.08f, false);
 
         [MenuItem("Safehouse/Build the Workshop blockout")]
         public static void Build()
@@ -68,6 +72,7 @@ namespace Safehouse.Workshop.EditorTools
             BuildMonitor(root.transform);
             BuildPeripherals(root.transform);
             BuildMara(root.transform);
+            BuildDamage(root.transform);
             BuildProps(root.transform);
             BuildLights(root.transform);
 
@@ -172,6 +177,44 @@ namespace Safehouse.Workshop.EditorTools
             Paint(head, Mara);
         }
 
+        private static void BuildDamage(Transform root)
+        {
+            // Safehouse 7 was wrecked by the Echo. Everything here sits outside the
+            // walk from the doorway to the bench: rubble in the corners, not underfoot.
+
+            // A patched hole in the north wall, lighter than the plaster around it.
+            Box(root, "Wall Patch", new Vector3(1.7f, 1.5f, 3.94f), new Vector3(1.5f, 2.1f, 0.02f), Patch);
+            Box(root, "Patch Crack", new Vector3(1.7f, 2.1f, 3.93f), new Vector3(0.9f, 0.05f, 0.02f), Rubble, new Vector3(0f, 0f, 20f));
+
+            // Exposed conduit, clipped back into place along the east wall.
+            Box(root, "Conduit Vertical", new Vector3(3.93f, 1.5f, 0.7f), new Vector3(0.06f, 2.6f, 0.06f), Conduit);
+            Box(root, "Conduit Horizontal", new Vector3(3.93f, 2.6f, 1.6f), new Vector3(0.06f, 0.06f, 1.9f), Conduit);
+            Box(root, "Conduit Clip", new Vector3(3.9f, 1.2f, 0.7f), new Vector3(0.1f, 0.05f, 0.1f), Conduit);
+
+            // A shelf that came down and has never been put back.
+            Box(root, "Fallen Shelf", new Vector3(-3.3f, 0.18f, 2.9f), new Vector3(0.22f, 1.2f, 0.04f), Patch, new Vector3(0f, 0f, 78f));
+
+            // Rubble in two corners, at angles so it does not read as crates.
+            var rubble = new[]
+            {
+                new Vector3(3.3f, 0.12f, 3.3f), new Vector3(3.0f, 0.08f, 3.5f), new Vector3(3.45f, 0.07f, 3.05f),
+                new Vector3(-3.35f, 0.1f, -3.3f), new Vector3(-3.1f, 0.06f, -3.5f)
+            };
+
+            var rubbleTurns = new[] { 15f, 40f, -25f, 30f, -60f };
+
+            for (var i = 0; i < rubble.Length; i += 1)
+            {
+                var size = 0.12f + (i % 3) * 0.06f;
+                Box(root, "Rubble", rubble[i], new Vector3(size, size * 0.7f, size), Rubble,
+                    new Vector3(rubbleTurns[i], rubbleTurns[i] * 2f, 0f));
+            }
+
+            // A tarp over something too big to move, tied rather than thrown.
+            Box(root, "Tarp", new Vector3(-2.7f, 0.45f, -2.2f), new Vector3(1.3f, 0.9f, 1f), Tarp, new Vector3(0f, 12f, 0f));
+            Box(root, "Tarp Rope", new Vector3(-2.7f, 0.75f, -2.2f), new Vector3(1.34f, 0.04f, 1.04f), Conduit);
+        }
+
         private static void BuildProps(Transform root)
         {
             // Nothing here is within reach of the player's walk from the door to the
@@ -221,11 +264,17 @@ namespace Safehouse.Workshop.EditorTools
 
         private static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface)
         {
+            Box(parent, name, position, scale, surface, Vector3.zero);
+        }
+
+        private static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface, Vector3 euler)
+        {
             var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
             box.name = name;
             box.transform.SetParent(parent, false);
             box.transform.localPosition = position;
             box.transform.localScale = scale;
+            if (euler != Vector3.zero) box.transform.localRotation = Quaternion.Euler(euler.x, euler.y, euler.z);
             Paint(box, surface);
         }
 

@@ -16,6 +16,30 @@ modelled until those dimensions stop changing.
 3. Something in the room is a computer: a case with a side panel, a monitor, a keyboard.
 4. Mara is present enough that the room is not empty while she talks.
 
+## The story the room has to tell
+
+Safehouse 7 was wrecked by the Echo years before the player arrives. This is not a tidy workshop: it is a damaged room
+that someone has been slowly making usable again. **Both halves have to be visible** — the wreckage and the repair — because
+the story is that the player is helping put something back together.
+
+What that means concretely:
+
+| Sign of damage | Sign of repair |
+|---|---|
+| Rubble in the corners, none of it swept up | A bench built from scrap, squared and wiped down |
+| A patched wall where something came through | The patch is a different colour and newer than the plaster around it |
+| Exposed conduit and cable runs | Clipped back into place along the wall, roughly |
+| A fallen shelf leaning where it landed | A replacement shelf, level, with two parts boxes on it |
+| Dust on every flat surface | A cleared rectangle on the bench where work actually happens |
+| A tarp over something too big to move | The tarp is tied, not thrown |
+| A work lamp on a cable, not a fitted light | It is positioned where the bench is |
+
+**What this is not:** post-apocalyptic set dressing. No blood, no broken glass underfoot, no flickering horror lighting. The
+tone is *aftermath being tidied*, not danger — the player has to feel safe enough to spend seven lessons in this room.
+
+**And the practical rule stands:** a damaged room is still a room you walk through. Every piece of debris sits outside the
+path from the doorway to the bench, because a prop that blocks the approach breaks the slice.
+
 ## Dimensions
 
 Every number is metres, and the bench is deliberately the one already in the scene — moving it moves the trigger volume, the prompt, and the player's start.
@@ -52,6 +76,10 @@ are numbers rather than assets. The builder sets all of these, so the table and 
 | Monitor panel | `#0b1524` | 0.10 | 0.55 | a dark screen, switched off |
 | Mara (placeholder) | `#7f8fa6` | 0.00 | 0.12 | cloth, deliberately quiet |
 | Ambient light | `#2b3240` | — | — | dark corners, not black ones |
+| Rubble | `#3b3a37` | 0.00 | 0.05, specular off | broken plaster and stone, dirty |
+| Wall patch | `#2e333a` | 0.00 | 0.05, specular off | newer plaster, a shade lighter than the wall |
+| Exposed conduit | `#5a4a3c` | 0.55 | 0.35 | rusted metal |
+| Tarp | `#3d4a5a` | 0.00 | 0.08, specular off | heavy cloth, dull |
 
 **Concrete has no sheen.** The first pass gave the floor 0.18 smoothness and the owner's verdict was that it looked shiny —
 correct: a bright fill light close to a slightly glossy floor reads as plastic. It is at 0.02 with the specular highlight
