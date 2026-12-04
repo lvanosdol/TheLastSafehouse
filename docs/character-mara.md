@@ -202,38 +202,45 @@ re-export from **Files → Export** rather than the quick-export button.
     should be level with the capsule's top and the bench should reach her waist. If she is **100× too big** — the usual case, because
     Mixamo exports centimetres — set **Model → Scale Factor `0.01`** and **Apply**. Ten times too big means decimetres: `0.1`.
     Fix it here and not on the object's Scale, or the animation will slide and strain.
-23. **Materials:** expand the imported model in the Project panel. Each material will be **pink**. Select each one and change
-    **Shader** to `Universal Render Pipeline/Lit`. Then set the base colours from `docs/art-pass.md`.
-24. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
+23. **Textures.** MakeHuman writes its textures as **separate image files beside the FBX** — skin, eyebrows, lashes, hair,
+    clothes — and Unity imports only the mesh, so she arrives chalk white until they are in:
+    - drag the `.png` files into `Assets/Art/Mara` (the FBX is already imported; do not drag it again);
+    - select each image: **Texture Type Default**, **sRGB** ticked, and **Alpha Is Transparency** for hair, brows and lashes.
+24. **Materials.** Materials inside an FBX are effectively read-only, so extract them first: select the model → **Materials** tab →
+    **Extract Materials…** into `Assets/Art/Mara/Materials`. Then for each material set **Shader** to
+    `Universal Render Pipeline/Lit` and drag its texture onto **Base Map**.
+    - **Hair, brows and lashes need Alpha Clipping ticked**, or they render as solid rectangles around her head.
+    - Pink means the shader is still built-in; white means the shader is right and the base map is missing.
+25. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
     idle clip into it as the default state. Select the model in the Scene and drag `MaraIdle` onto it — Unity adds an **Animator**.
-25. Press **Play**. She should be breathing.
+26. Press **Play**. She should be breathing.
 
 **You should see:** a person, not a pink statue, standing still and breathing, at the left of the bench.
 
 ### Phase 4 — The check that decides whether she stays
 
-26. Play, walk to the bench, and look left. Ask three things:
+27. Play, walk to the bench, and look left. Ask three things:
     - Does she read as **a person** at two metres?
     - Does she **stand on the floor**, not sunk into it or hovering?
     - Does she **face the bench**, not the wall behind her?
-27. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
-28. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
-29. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
+28. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
+29. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
+30. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
     placeholder that reads correctly beats a model that does not.
 
 ### Phase 5 — Her, rather than a mannequin (later, when it is worth it)
 
-30. **The sweater first.** It is the largest shape and the one the eye catches: a long open black layer over a white tee. Model it in
+31. **The sweater first.** It is the largest shape and the one the eye catches: a long open black layer over a white tee. Model it in
     Blender over her existing mesh, or buy a clothing asset and fit it.
-31. **Then the boots**, because they change her posture and how she stands.
-32. **Then hair** — a messy bun with loose strands — and the **glasses**, which are the smallest and most characterful detail and the
+32. **Then the boots**, because they change her posture and how she stands.
+33. **Then hair** — a messy bun with loose strands — and the **glasses**, which are the smallest and most characterful detail and the
     one that will still read in a small window.
-33. Every asset added gets its source and licence written into `docs/art-pass.md` before it goes in the scene.
+34. Every asset added gets its source and licence written into `docs/art-pass.md` before it goes in the scene.
 
 ### Phase 6 — Undoing any of it
 
-34. Delete the model from the Scene, or disable it. The lesson, the trigger and the pages do not depend on her.
-35. To get the primitives version back: delete `Workshop (blockout)`, then **Safehouse → Build the Workshop blockout**. She is rebuilt
+35. Delete the model from the Scene, or disable it. The lesson, the trigger and the pages do not depend on her.
+36. To get the primitives version back: delete `Workshop (blockout)`, then **Safehouse → Build the Workshop blockout**. She is rebuilt
     with it, at 1.78 m, to the brief.
 
 ### When it goes wrong
