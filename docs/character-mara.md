@@ -135,8 +135,8 @@ is dated and mostly generic; hair is its weakest area. Those three details are m
 
 1. **MakeHuman now**, to get a realistic body at 1.78 m in the room, wearing approximations of her clothes. It is free, it takes an
 evening, and it teaches you what a character pipeline actually involves.
-1. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
-2. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
+2. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
+3. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
 with the sweater, because it is the largest shape and the one that reads.
 
 The order matters: body first, clothes second, face last. A realistic face on a badly dressed body still reads as a placeholder.
