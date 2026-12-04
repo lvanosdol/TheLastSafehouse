@@ -103,6 +103,44 @@ Each of these is a different *reading* of her, not a different outfit. Pick one,
 **Recommendation for this stage:** a **Mixamo** character with one idle animation. It is free, rigged, humanoid, has an idle that
 reads as "standing and breathing", and its licence allows shipping. It is also replaceable later without touching anything else.
 
+## The free realistic route, honestly
+
+Three requirements — free, realistic, and *her* outfit. No free tool does all three, and the thing that breaks is never the
+body: it is the clothes, the bun and the glasses.
+
+### Recommended pipeline: MakeHuman → Mixamo → Unity
+
+| Step | Tool | Cost | What it gives |
+|---|---|---|---|
+| 1. Body | **MakeHuman** (free, open source) | £0 | A realistic human with sliders for height, build, age and face. Export FBX in a T-pose. Its shipped assets are CC0, and the character you make is yours |
+| 2. Rig and idle | **Mixamo** (free, Adobe account) | £0 | Upload the FBX, let its auto-rigger make the skeleton, and download a standing idle. Mixamo's terms allow use in projects; you may not redistribute the characters as assets |
+| 3. Import | Unity, URP | £0 | The seven steps below: Humanoid rig, URP materials, 1.78 m, at her spot |
+
+**What it will not give you:** her jeans-and-open-sweater outfit, the messy bun and the thick frames. MakeHuman's clothing library
+is dated and mostly generic; hair is its weakest area. Those three details are modelling or buying.
+
+### The other free options, and what each really costs
+
+| Route | Free? | Realistic? | Verdict |
+|---|---|---|---|
+| **Ready Player Me** (photo to avatar) | Yes | Stylised, not photoreal | Fastest to a recognisable person; clothing is casual-only and the style is deliberately game-y |
+| **VRoid Studio** | Yes | Anime | Wrong style for this game, and no realistic option |
+| **Blender + free base meshes, sculpted by you** | Yes | As realistic as your skill | The honest answer, and weeks of learning |
+| **Daz Studio** | The software is free | Very | **Not free for games.** The figures and clothing need an interactive licence to ship in a game — read before you invest a weekend |
+| **AI 3D generators** (Meshy, Rodin and similar) | Free tiers | Convincing in a still | Topology and rigging are not game-ready; expect to rebuild the mesh |
+| **Unity Asset Store / bought characters** | No, usually $20–60 | Often very | The cheapest *reliable* path once you value your time at anything |
+| **A modeller, one character** | No | Yes | £50–150 on the usual freelance sites, with the brief above as the spec |
+
+### What I would do in your position
+
+1. **MakeHuman now**, to get a realistic body at 1.78 m in the room, wearing approximations of her clothes. It is free, it takes an
+evening, and it teaches you what a character pipeline actually involves.
+2. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
+3. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
+with the sweater, because it is the largest shape and the one that reads.
+
+The order matters: body first, clothes second, face last. A realistic face on a badly dressed body still reads as a placeholder.
+
 ## Getting it into the room
 
 1. Download the character as **FBX for Unity**, and an idle animation as FBX.
