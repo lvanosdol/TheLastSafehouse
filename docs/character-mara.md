@@ -196,8 +196,10 @@ re-export from **Files → Export** rather than the quick-export button.
 17. Open the **Animation** tab on the same file. If no clip is listed, the download had no animation selected — go back to Mixamo, click the idle so it plays, and download again. If a clip is listed, note that in the Project panel it lives **inside** the model: click the arrow (▸) beside the file to see it as a child. Select the clip, tick **Loop Time**, **Apply**.
 18. Select **the Mixamo file**, not the MakeHuman export — the Mixamo one carries the mesh, the skeleton and the idle in one. Drag it into the **Scene**, and delete any other Mara from the Hierarchy so there is only one. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
     the bench.
-19. Check her height: with the object selected, the capsule/spine should reach about **1.78** on the Y axis. If she is 10× too big,
-    MakeHuman exported in decimetres — set **Model Import Settings → Scale Factor** to `0.1` and **Apply**.
+19. Check her height against something you know: the **Player capsule is 1.8 m** and the **bench top is at 1.05 m**, so her head
+    should be level with the capsule's top and the bench should reach her waist. If she is **100× too big** — the usual case, because
+    Mixamo exports centimetres — set **Model → Scale Factor `0.01`** and **Apply**. Ten times too big means decimetres: `0.1`.
+    Fix it here and not on the object's Scale, or the animation will slide and strain.
 20. **Materials:** expand the imported model in the Project panel. Each material will be **pink**. Select each one and change
     **Shader** to `Universal Render Pipeline/Lit`. Then set the base colours from `docs/art-pass.md`.
 21. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
@@ -238,7 +240,8 @@ re-export from **Files → Export** rather than the quick-export button.
 |---|---|
 | She is **pink** | Materials still on a built-in shader. Phase 3, step 20 |
 | She **slides without animating**, or stands in a T-pose | Rig is not **Humanoid**, or the Animator has no clip. Phase 3, steps 16 and 21 |
-| She is **10× too big or tiny** | MakeHuman's decimetres. Scale Factor `0.1`. Phase 3, step 19 |
+| She is **100× too big** | Mixamo exports centimetres; Unity reads a unit as a metre, so 178 cm arrives 178 m tall | **Model → Scale Factor `0.01`** → Apply. **10×** means decimetres: `0.1`. Already metres: `1` |
+| Right size, but the **animation slides or strains** | Scale applied on the object instead of the import | Set the object's Scale to `(1,1,1)` and fix **Model → Scale Factor** |
 | She is **knee-deep in the floor** | Her pivot is not at her feet. Move her up until the boots touch `y = 0` |
 | She **faces the wall** | Rotation `(0, 0, 0)` faces +Z, which is the bench. Check the import's forward axis |
 | The import takes forever, or Unity hangs | A very dense mesh. Re-export at a lower subdivision in MakeHuman |
