@@ -26,6 +26,57 @@ Fill this in and the model has a brief. Short answers are fine; "no opinion" is 
 | 7 | **Posture** — stands still, leans on the bench, arms folded? | She is the calm one in a wrecked room |
 | 8 | **Anything she must never look like** | Worth saying out loud: e.g. not military, not a technician stereotype |
 
+## Four directions to choose between
+
+Each of these is a different *reading* of her, not a different outfit. Pick one, or mix two, and the sheet answers itself.
+
+### A. The colleague
+
+| | |
+|---|---|
+| Silhouette | Ordinary. Jeans, boots, a shirt with the sleeves pushed up |
+| Palette | Warm — rust, ochre, faded red. The only warm thing in a cold room |
+| Posture | Leans on the bench, hands busy with a part |
+| Says about her | *I work here too.* The most disarming, and the most useful for the reveal: the player has to like her |
+| Where | Mixamo's modern/casual characters; Asset Store has workwear packs |
+| Risk | Reads as a technician rather than the person who built the place |
+
+### B. The site lead
+
+| | |
+|---|---|
+| Silhouette | Squared. Work trousers, a jacket or vest, gloves at the belt, boots |
+| Palette | Hi-vis accent on a dark base, worn rather than clean |
+| Posture | Stands back, arms folded, watching the player work |
+| Says about her | *This is mine and you are the apprentice.* Right for Chapter 1's hierarchy |
+| Where | Hardest to find free; Asset Store, or build from a casual character plus a vest |
+| Risk | Tips towards "boss", and hi-vis is a strong colour to live with for seven lessons |
+
+### C. The visitor
+
+| | |
+|---|---|
+| Silhouette | Clean lines: long coat, no tools, nothing dusty |
+| Palette | Off-white or deep green against the room's blue-grey |
+| Posture | Still. Doesn't touch anything |
+| Says about her | *I am not here to do the work.* Subtly above it, which is honest about who she is |
+| Where | Asset Store and character creators do this well; Mixamo less so |
+| Risk | A person who never gets dirty in a wrecked room is a clue, and clues should be earned |
+
+### D. The one who stayed
+
+| | |
+|---|---|
+| Silhouette | Practical, a bit worn: layered clothes, sleeves down, a jacket that has seen years |
+| Palette | Desaturated warm grey with one dull accent |
+| Posture | Close to the bench, slightly stooped, tired |
+| Says about her | *I have been here since it happened.* Matches the room's story |
+| Where | Asset Store survivors/explorers sets; or a casual character re-coloured |
+| Risk | Can read as a survivor rather than someone with a plan |
+
+**My recommendation:** **A**, with one element of **B** — a lanyard or a tool at her belt — because the reveal needs the player to have trusted her, and "competent colleague" earns trust faster than
+"site manager" or "mysterious visitor".
+
 ## Where a model can come from
 
 | Source | What you get | Licence | Effort |
