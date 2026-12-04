@@ -135,8 +135,8 @@ is dated and mostly generic; hair is its weakest area. Those three details are m
 
 1. **MakeHuman now**, to get a realistic body at 1.78 m in the room, wearing approximations of her clothes. It is free, it takes an
 evening, and it teaches you what a character pipeline actually involves.
-2. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
-4. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
+1. **Keep the primitives version in the blockout** as the fallback, so the room is never blocked on art.
+2. **Buy or commission the outfit, hair and glasses later**, when the game is worth it — or model them in Blender over time, starting
 with the sweater, because it is the largest shape and the one that reads.
 
 The order matters: body first, clothes second, face last. A realistic face on a badly dressed body still reads as a placeholder.
@@ -178,60 +178,61 @@ re-export from **Files → Export** rather than the quick-export button.
 
 ### Phase 2 — The rig and an idle (Mixamo)
 
-10. Sign in at `mixamo.com` with a free Adobe account.
-11. Click **Upload Character**, choose `mara_body.fbx`, and wait. Mixamo looks for a skeleton; if it cannot find one it offers to
+11. Sign in at `mixamo.com` with a free Adobe account.
+12. Click **Upload Character**, choose `mara_body.fbx`, and wait. Mixamo looks for a skeleton; if it cannot find one it offers to
     place markers by hand — put them at wrists, elbows, knees, groin and chin.
-12. It shows your character rigged. **Do not** pick one of Mixamo's animations yet: click **Find Animations**, search `idle`, and
+13. It shows your character rigged. **Do not** pick one of Mixamo's animations yet: click **Find Animations**, search `idle`, and
     pick one that stands still and breathes. Nothing that walks, gestures or folds arms — she is listening, not performing.
-13. Set **Format: FBX Binary**, **Skin: With Skin**, **Frames per second: 30**, **Keyframe Reduction: none**.
-14. Download. You get one FBX containing the mesh, the skeleton and the animation.
+14. Set **Format: FBX Binary**, **Skin: With Skin**, **Frames per second: 30**, **Keyframe Reduction: none**.
+15. Download. You get one FBX containing the mesh, the skeleton and the animation.
 
 **You should see:** a single `.fbx` file a few megabytes in size, and in the Mixamo preview your character standing and breathing.
 
 ### Phase 3 — Into the room (Unity)
 
-15. In Unity, create `Assets/Art/Mara/` and drag the FBX in. Wait for the import spinner.
-16. Select the model → **Inspector → Rig** tab → **Animation Type: Humanoid** → **Apply**. Without this, no humanoid animation will
+16. In Unity, create `Assets/Art/Mara/` and drag the FBX in. Wait for the import spinner.
+17. Select the model → **Inspector → Rig** tab → **Animation Type: Humanoid** → **Apply**. Without this, no humanoid animation will
     ever play on her.
-17. Open the **Animation** tab on the same file. If no clip is listed, the download had no animation selected — go back to Mixamo, click the idle so it plays, and download again. If a clip is listed, note that in the Project panel it lives **inside** the model: click the arrow (▸) beside the file to see it as a child. Select the clip, tick **Loop Time**, **Apply**.
-18. Select **the Mixamo file**, not the MakeHuman export — the Mixamo one carries the mesh, the skeleton and the idle in one. Drag it into the **Scene**, and delete any other Mara from the Hierarchy so there is only one. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
+18. Open the **Animation** tab on the same file. If no clip is listed, the download had no animation selected — go back to Mixamo, click the idle so it plays, and download again. If a clip is listed, note that in the Project panel it lives **inside** the model: click the arrow (▸) beside the file to see it as a child. Select the clip, tick **Loop Time**, **Apply**.
+19. Select **the Mixamo file**, not the MakeHuman export — the Mixamo one carries the mesh, the skeleton and the idle in one. Drag it into the **Scene**, and delete any other Mara from the Hierarchy so there is only one. Put it at `(-1.7, 0, 1.3)`, rotation `(0, 0, 0)` so she faces
     the bench.
-19. Check her height against something you know: the **Player capsule is 1.8 m** and the **bench top is at 1.05 m**, so her head
+20. **Before touching the import, look at the object.** If she is huge, first check the **Scale** on the object in the Hierarchy: a manual scale is the commoner cause, and scaling the import on top of it makes her microscopic (a 1.78 m character at `0.01` is 1.78 cm). Set the object to `(1, 1, 1)` and the import to `1`, then measure.
+21. Check her height against something you know: the **Player capsule is 1.8 m** and the **bench top is at 1.05 m**, so her head
     should be level with the capsule's top and the bench should reach her waist. If she is **100× too big** — the usual case, because
     Mixamo exports centimetres — set **Model → Scale Factor `0.01`** and **Apply**. Ten times too big means decimetres: `0.1`.
     Fix it here and not on the object's Scale, or the animation will slide and strain.
-20. **Materials:** expand the imported model in the Project panel. Each material will be **pink**. Select each one and change
+22. **Materials:** expand the imported model in the Project panel. Each material will be **pink**. Select each one and change
     **Shader** to `Universal Render Pipeline/Lit`. Then set the base colours from `docs/art-pass.md`.
-21. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
+23. **Animation:** in the Project panel, right-click → **Create → Animation → Animator Controller**, name it `MaraIdle`. Drag the
     idle clip into it as the default state. Select the model in the Scene and drag `MaraIdle` onto it — Unity adds an **Animator**.
-22. Press **Play**. She should be breathing.
+24. Press **Play**. She should be breathing.
 
 **You should see:** a person, not a pink statue, standing still and breathing, at the left of the bench.
 
 ### Phase 4 — The check that decides whether she stays
 
-23. Play, walk to the bench, and look left. Ask three things:
+25. Play, walk to the bench, and look left. Ask three things:
     - Does she read as **a person** at two metres?
     - Does she **stand on the floor**, not sunk into it or hovering?
     - Does she **face the bench**, not the wall behind her?
-24. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
-25. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
-26. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
+26. She must not block the walk from the doorway to the bench. If she does, move her X to `-2.2` rather than changing the room.
+27. Press **E** at the bench. The lesson must open exactly as before — nothing about her is part of the lesson.
+28. If phase 4 passes, delete `Mara (placeholder)` from `Workshop (blockout)`. **If it fails, stop and keep the primitives**: a
     placeholder that reads correctly beats a model that does not.
 
 ### Phase 5 — Her, rather than a mannequin (later, when it is worth it)
 
-27. **The sweater first.** It is the largest shape and the one the eye catches: a long open black layer over a white tee. Model it in
+29. **The sweater first.** It is the largest shape and the one the eye catches: a long open black layer over a white tee. Model it in
     Blender over her existing mesh, or buy a clothing asset and fit it.
-28. **Then the boots**, because they change her posture and how she stands.
-29. **Then hair** — a messy bun with loose strands — and the **glasses**, which are the smallest and most characterful detail and the
+30. **Then the boots**, because they change her posture and how she stands.
+31. **Then hair** — a messy bun with loose strands — and the **glasses**, which are the smallest and most characterful detail and the
     one that will still read in a small window.
-30. Every asset added gets its source and licence written into `docs/art-pass.md` before it goes in the scene.
+32. Every asset added gets its source and licence written into `docs/art-pass.md` before it goes in the scene.
 
 ### Phase 6 — Undoing any of it
 
-31. Delete the model from the Scene, or disable it. The lesson, the trigger and the pages do not depend on her.
-32. To get the primitives version back: delete `Workshop (blockout)`, then **Safehouse → Build the Workshop blockout**. She is rebuilt
+33. Delete the model from the Scene, or disable it. The lesson, the trigger and the pages do not depend on her.
+34. To get the primitives version back: delete `Workshop (blockout)`, then **Safehouse → Build the Workshop blockout**. She is rebuilt
     with it, at 1.78 m, to the brief.
 
 ### When it goes wrong
