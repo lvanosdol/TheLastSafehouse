@@ -29,13 +29,15 @@ namespace Safehouse.Workshop.EditorTools
             public readonly float Metallic;
             public readonly float Smoothness;
             public readonly bool Specular;
+            public readonly float Emission;
 
-            public Surface(Color colour, float metallic, float smoothness, bool specular = true)
+            public Surface(Color colour, float metallic, float smoothness, bool specular = true, float emission = 0f)
             {
                 Colour = colour;
                 Metallic = metallic;
                 Smoothness = smoothness;
                 Specular = specular;
+                Emission = emission;
             }
         }
 
@@ -52,8 +54,13 @@ namespace Safehouse.Workshop.EditorTools
         private static readonly Surface Mara = new Surface(Hex("7f8fa6"), 0f, 0.12f);
         private static readonly Surface Rubble = new Surface(Hex("3b3a37"), 0f, 0.05f, false);
         private static readonly Surface Patch = new Surface(Hex("2e333a"), 0f, 0.05f, false);
-        private static readonly Surface Conduit = new Surface(Hex("5a4a3c"), 0.55f, 0.35f);
         private static readonly Surface Tarp = new Surface(Hex("3d4a5a"), 0f, 0.08f, false);
+        private static readonly Surface Cable = new Surface(Hex("6b7076"), 0.6f, 0.35f);
+        private static readonly Surface Junction = new Surface(Hex("4a4f55"), 0.4f, 0.3f);
+        private static readonly Surface FreshPlaster = new Surface(Hex("5a626b"), 0f, 0.04f, false);
+        private static readonly Surface Seam = new Surface(Hex("1d2126"), 0f, 0.03f, false);
+        private static readonly Surface LampShade = new Surface(Hex("53585e"), 0.7f, 0.4f);
+        private static readonly Surface Bulb = new Surface(Hex("fff0cc"), 0f, 0.2f, false, 1f);
 
         [MenuItem("Safehouse/Build the Workshop blockout")]
         public static void Build()
@@ -86,7 +93,19 @@ namespace Safehouse.Workshop.EditorTools
         private static void BuildRoom(Transform root)
         {
             // 8 x 8, walls 3 high, one gap for a doorway on the -X wall.
-            Box(root, "Wall North", new Vector3(0f, 1.5f, 4f), new Vector3(8f, 3f, 0.1f), Wall);
+            // The north wall is in four pieces around a hole at x 1.0..2.2, y 0.8..2.2,
+            // so the rubble on the floor has somewhere to have come from.
+            Box(root, "Wall North Left", new Vector3(-1.5f, 1.5f, 4f), new Vector3(5f, 3f, 0.1f), Wall);
+            Box(root, "Wall North Right", new Vector3(3.1f, 1.5f, 4f), new Vector3(1.8f, 3f, 0.1f), Wall);
+            Box(root, "Wall North Below Hole", new Vector3(1.6f, 0.4f, 4f), new Vector3(1.2f, 0.8f, 0.1f), Wall);
+            Box(root, "Wall North Above Hole", new Vector3(1.6f, 2.6f, 4f), new Vector3(1.2f, 0.8f, 0.1f), Wall);
+
+            // Behind the gap: darkness, so it reads as a hole rather than a panel.
+            Box(root, "Hole Recess", new Vector3(1.6f, 1.5f, 4.35f), new Vector3(1.2f, 1.4f, 0.6f), Seam);
+
+            // Broken edges: a few chunks still clinging to the opening.
+            Box(root, "Hole Edge A", new Vector3(1.0f, 1.9f, 3.94f), new Vector3(0.16f, 0.5f, 0.05f), Wall, new Vector3(0f, 0f, 12f));
+            Box(root, "Hole Edge B", new Vector3(2.2f, 1.1f, 3.94f), new Vector3(0.18f, 0.42f, 0.05f), Wall, new Vector3(0f, 0f, -9f));
             Box(root, "Wall South", new Vector3(0f, 1.5f, -4f), new Vector3(8f, 3f, 0.1f), Wall);
             Box(root, "Wall East", new Vector3(4f, 1.5f, 0f), new Vector3(0.1f, 3f, 8f), Wall);
 
@@ -180,39 +199,61 @@ namespace Safehouse.Workshop.EditorTools
         private static void BuildDamage(Transform root)
         {
             // Safehouse 7 was wrecked by the Echo. Everything here sits outside the
-            // walk from the doorway to the bench: rubble in the corners, not underfoot.
+            // walk from the doorway to the bench: rubble under its own hole, not scattered
+            // across the floor for no reason.
 
-            // A patched hole in the north wall, lighter than the plaster around it.
-            Box(root, "Wall Patch", new Vector3(1.7f, 1.5f, 3.94f), new Vector3(1.5f, 2.1f, 0.02f), Patch);
-            Box(root, "Patch Crack", new Vector3(1.7f, 2.1f, 3.93f), new Vector3(0.9f, 0.05f, 0.02f), Rubble, new Vector3(0f, 0f, 20f));
-
-            // Exposed conduit, clipped back into place along the east wall.
-            Box(root, "Conduit Vertical", new Vector3(3.93f, 1.5f, 0.7f), new Vector3(0.06f, 2.6f, 0.06f), Conduit);
-            Box(root, "Conduit Horizontal", new Vector3(3.93f, 2.6f, 1.6f), new Vector3(0.06f, 0.06f, 1.9f), Conduit);
-            Box(root, "Conduit Clip", new Vector3(3.9f, 1.2f, 0.7f), new Vector3(0.1f, 0.05f, 0.1f), Conduit);
-
-            // A shelf that came down and has never been put back.
-            Box(root, "Fallen Shelf", new Vector3(-3.3f, 0.18f, 2.9f), new Vector3(0.22f, 1.2f, 0.04f), Patch, new Vector3(0f, 0f, 78f));
-
-            // Rubble in two corners, at angles so it does not read as crates.
+            // ---- the hole in the north wall is in BuildRoom; this is what came out of it.
+            // Big pieces nearest the wall, smaller ones further away, all at angles.
             var rubble = new[]
             {
-                new Vector3(3.3f, 0.12f, 3.3f), new Vector3(3.0f, 0.08f, 3.5f), new Vector3(3.45f, 0.07f, 3.05f),
-                new Vector3(-3.35f, 0.1f, -3.3f), new Vector3(-3.1f, 0.06f, -3.5f)
+                new Vector3(1.6f, 0.16f, 3.72f),
+                new Vector3(1.28f, 0.12f, 3.6f),
+                new Vector3(1.95f, 0.1f, 3.55f),
+                new Vector3(1.75f, 0.07f, 3.35f),
+                new Vector3(1.15f, 0.06f, 3.3f),
+                new Vector3(2.1f, 0.05f, 3.15f)
             };
 
-            var rubbleTurns = new[] { 15f, 40f, -25f, 30f, -60f };
+            var rubbleSize = new[] { 0.34f, 0.26f, 0.22f, 0.16f, 0.13f, 0.1f };
+            var rubbleTurn = new[] { 18f, -32f, 44f, 12f, -55f, 27f };
 
             for (var i = 0; i < rubble.Length; i += 1)
             {
-                var size = 0.12f + (i % 3) * 0.06f;
-                Box(root, "Rubble", rubble[i], new Vector3(size, size * 0.7f, size), Rubble,
-                    new Vector3(rubbleTurns[i], rubbleTurns[i] * 2f, 0f));
+                var size = rubbleSize[i];
+                Box(root, "Rubble", rubble[i], new Vector3(size, size * 0.65f, size * 0.9f), Rubble,
+                    new Vector3(rubbleTurn[i], rubbleTurn[i] * 1.7f, 0f));
             }
 
-            // A tarp over something too big to move, tied rather than thrown.
+            // One slab of ceiling came down with it and is lying flat on the rubble.
+            Box(root, "Fallen Plaster", new Vector3(1.5f, 0.05f, 3.45f), new Vector3(0.7f, 0.04f, 0.5f), Wall,
+                new Vector3(0f, 14f, 6f));
+
+            // ---- a patch over an older hole: raised, newer plaster, screwed down.
+            // It reads as applied because it stands proud of the wall, it is a different
+            // colour, and it has a seam and screws.
+            var patchCentre = new Vector3(-2.1f, 1.45f, 3.95f);
+            Box(root, "Patch Seam", patchCentre, new Vector3(1.08f, 1.12f, 0.02f), Seam);
+            Box(root, "Plaster Patch", patchCentre - new Vector3(0f, 0f, 0.012f), new Vector3(0.96f, 1f, 0.03f),
+                FreshPlaster, new Vector3(0f, 0f, 2.5f));
+
+            Box(root, "Patch Screw", patchCentre + new Vector3(-0.4f, 0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
+            Box(root, "Patch Screw", patchCentre + new Vector3(0.4f, 0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
+            Box(root, "Patch Screw", patchCentre + new Vector3(-0.4f, -0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
+            Box(root, "Patch Screw", patchCentre + new Vector3(0.4f, -0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
+
+            // ---- cable run along the east wall: grey, thin, with brackets and a junction box.
+            Box(root, "Cable Run", new Vector3(3.9f, 1.5f, 0.7f), new Vector3(0.035f, 2.4f, 0.035f), Cable);
+            Box(root, "Cable Bracket", new Vector3(3.88f, 2.3f, 0.7f), new Vector3(0.09f, 0.05f, 0.09f), Junction);
+            Box(root, "Cable Bracket", new Vector3(3.88f, 1.2f, 0.7f), new Vector3(0.09f, 0.05f, 0.09f), Junction);
+            Box(root, "Junction Box", new Vector3(3.86f, 2.62f, 0.7f), new Vector3(0.12f, 0.18f, 0.14f), Junction);
+
+            // ---- a shelf that came down and has never been put back.
+            Box(root, "Fallen Shelf", new Vector3(-3.3f, 0.18f, 2.9f), new Vector3(0.22f, 1.2f, 0.04f), Patch,
+                new Vector3(0f, 0f, 78f));
+
+            // ---- a tarp tied over something too big to move.
             Box(root, "Tarp", new Vector3(-2.7f, 0.45f, -2.2f), new Vector3(1.3f, 0.9f, 1f), Tarp, new Vector3(0f, 12f, 0f));
-            Box(root, "Tarp Rope", new Vector3(-2.7f, 0.75f, -2.2f), new Vector3(1.34f, 0.04f, 1.04f), Conduit);
+            Box(root, "Tarp Rope", new Vector3(-2.7f, 0.75f, -2.2f), new Vector3(1.34f, 0.04f, 1.04f), Junction);
         }
 
         private static void BuildProps(Transform root)
@@ -224,7 +265,10 @@ namespace Safehouse.Workshop.EditorTools
             var tray = new Surface(Hex("2b3037"), 0.5f, 0.3f);
 
             // Ceiling fixture, so the light has somewhere to come from.
-            Box(root, "Light Fixture", new Vector3(0f, 2.94f, 1.6f), new Vector3(0.5f, 0.08f, 0.5f), shelf);
+            // A work lamp hanging on its own cable: this room is being repaired, not fitted out.
+            Box(root, "Lamp Cable", new Vector3(0f, 2.78f, 1.6f), new Vector3(0.02f, 0.44f, 0.02f), Cable);
+            Box(root, "Lamp Shade", new Vector3(0f, 2.52f, 1.6f), new Vector3(0.26f, 0.16f, 0.26f), LampShade);
+            Box(root, "Lamp Bulb", new Vector3(0f, 2.43f, 1.6f), new Vector3(0.1f, 0.06f, 0.1f), Bulb);
 
             // Wall shelf on the east side, with two parts boxes on it.
             Box(root, "Shelf", new Vector3(3.86f, 1.5f, -1f), new Vector3(0.22f, 0.04f, 1.2f), shelf);
@@ -299,6 +343,12 @@ namespace Safehouse.Workshop.EditorTools
 
             // URP Lit has a specular-highlight switch; concrete never has one.
             if (material.HasProperty("_SpecularHighlights")) material.SetFloat("_SpecularHighlights", surface.Specular ? 1f : 0f);
+
+            if (surface.Emission > 0f && material.HasProperty("_EmissionColor"))
+            {
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", surface.Colour);
+            }
 
             renderer.sharedMaterial = material;
         }
