@@ -6,6 +6,17 @@
 to the player — the antagonist. She presents as helpful for the whole of Chapter 1, so nothing about her appearance may give that
 away.
 
+## Decided, 2026-11-27
+
+> Taller than the player and slim. Brown hair put up in a messy bun. Thick black-framed glasses. Jeans and a white t-shirt
+> tucked in, a longer black button-up sweater worn open and unbuttoned, black knee-high boots with buckles and straps.
+> **Elegant, but tough.**
+
+That is the brief. It is a mix of **A (the colleague)**, **C (the visitor)** and **D (the one who stayed)**: the jeans and boots
+come from someone who works, the open sweater from someone who never quite gets dirty, and the bun and glasses from someone
+who has been doing this a long time. The height difference matters — she looks slightly down at the player, which the prose should
+start using.
+
 ## Why the look is a design decision, not a shopping decision
 
 The player spends seven lessons with her standing two metres away. Her silhouette is the thing they will remember, so the
@@ -17,7 +28,8 @@ Fill this in and the model has a brief. Short answers are fine; "no opinion" is 
 
 | | Question | Why it matters |
 |---|---|---|
-| 1 | **Age range** — thirties, forties, fifties? | She built this facility years ago, so she cannot read as a graduate |
+| 1 | **Age range** | Not stated; the design reads as an adult who built this place years ago — thirties or forties fit the brief |
+| 1b | **Decided 2026-11-27** | Taller than the player and slim. Brown hair, messy bun, heavy black-framed glasses. Jeans, white t-shirt tucked in, long black open sweater, black knee-high boots with buckles and straps. **Elegant, but tough** |
 | 2 | **Build and height** — slight, solid, tall? | She stands beside the bench for hours; the silhouette is what reads at 2 m |
 | 3 | **Clothing** — work clothes, a coat, something smarter? | Work clothes say "I do this"; a coat says "I ran this" |
 | 4 | **Role signifiers** — lanyard, tool belt, tablet, gloves, none? | One is a character; three is a costume |

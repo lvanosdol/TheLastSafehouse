@@ -61,6 +61,13 @@ namespace Safehouse.Workshop.EditorTools
         private static readonly Surface Seam = new Surface(Hex("1d2126"), 0f, 0.03f, false);
         private static readonly Surface LampShade = new Surface(Hex("53585e"), 0.7f, 0.4f);
         private static readonly Surface Bulb = new Surface(Hex("fff0cc"), 0f, 0.2f, false, 1f);
+        private static readonly Surface Skin = new Surface(Hex("c8a58a"), 0f, 0.3f);
+        private static readonly Surface Hair = new Surface(Hex("4a3325"), 0f, 0.25f);
+        private static readonly Surface Glasses = new Surface(Hex("14161a"), 0.3f, 0.6f);
+        private static readonly Surface Shirt = new Surface(Hex("e8e6e1"), 0f, 0.1f, false);
+        private static readonly Surface Denim = new Surface(Hex("3b4a5c"), 0f, 0.12f, false);
+        private static readonly Surface Wool = new Surface(Hex("15171a"), 0f, 0.08f, false);
+        private static readonly Surface Boot = new Surface(Hex("101214"), 0.1f, 0.45f);
 
         [MenuItem("Safehouse/Build the Workshop blockout")]
         public static void Build()
@@ -174,26 +181,75 @@ namespace Safehouse.Workshop.EditorTools
 
         private static void BuildMara(Transform root)
         {
-            // A placeholder, not a character: a body and a head at human height, dim
-            // enough not to compete with the bench. Her lines stay in the page, where
-            // a screen reader can read them.
+            // Primitive stand-in for the decided design: 1.78 m, slim, brown hair in a
+            // messy bun, heavy black glasses, jeans and a white tee under a long open
+            // black sweater, black knee-high boots. A silhouette to judge in the room,
+            // not a finished model.
             var mara = new GameObject("Mara (placeholder)");
             mara.transform.SetParent(root, false);
             mara.transform.localPosition = new Vector3(-1.7f, 0f, 1.3f);
 
-            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "Mara Body";
-            body.transform.SetParent(mara.transform, false);
-            body.transform.localPosition = new Vector3(0f, 0.67f, 0f);
-            body.transform.localScale = new Vector3(0.24f, 0.62f, 0.24f);
-            Paint(body, Mara);
+            // Boots to the knee, with a strap, over jeans.
+            BootLeg(mara.transform, -0.09f, "Mara Boot L");
+            BootLeg(mara.transform, 0.09f, "Mara Boot R");
 
-            var head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            head.name = "Mara Head";
-            head.transform.SetParent(mara.transform, false);
-            head.transform.localPosition = new Vector3(0f, 1.5f, 0f);
-            head.transform.localScale = new Vector3(0.23f, 0.26f, 0.23f);
-            Paint(head, Mara);
+            Cylinder(mara.transform, "Mara Leg L", new Vector3(-0.09f, 0.66f, 0f), new Vector3(0.1f, 0.24f, 0.1f), Denim);
+            Cylinder(mara.transform, "Mara Leg R", new Vector3(0.09f, 0.66f, 0f), new Vector3(0.1f, 0.24f, 0.1f), Denim);
+
+            Box(mara.transform, "Mara Hips", new Vector3(0f, 0.92f, 0f), new Vector3(0.28f, 0.16f, 0.17f), Denim);
+
+            // White tee, tucked in, then the sweater worn open over it.
+            Box(mara.transform, "Mara Tee", new Vector3(0f, 1.16f, 0f), new Vector3(0.24f, 0.44f, 0.15f), Shirt);
+
+            Box(mara.transform, "Mara Sweater Back", new Vector3(0f, 1.14f, -0.09f), new Vector3(0.3f, 0.58f, 0.03f), Wool);
+            Box(mara.transform, "Mara Sweater Side L", new Vector3(-0.155f, 1.14f, 0f), new Vector3(0.03f, 0.58f, 0.18f), Wool);
+            Box(mara.transform, "Mara Sweater Side R", new Vector3(0.155f, 1.14f, 0f), new Vector3(0.03f, 0.58f, 0.18f), Wool);
+            Box(mara.transform, "Mara Sweater Front L", new Vector3(-0.095f, 1.13f, 0.085f), new Vector3(0.09f, 0.56f, 0.025f), Wool);
+            Box(mara.transform, "Mara Sweater Front R", new Vector3(0.095f, 1.13f, 0.085f), new Vector3(0.09f, 0.56f, 0.025f), Wool);
+
+            // Sleeves, long and black, with pale hands.
+            Cylinder(mara.transform, "Mara Arm L", new Vector3(-0.19f, 1.08f, 0f), new Vector3(0.09f, 0.26f, 0.09f), Wool);
+            Cylinder(mara.transform, "Mara Arm R", new Vector3(0.19f, 1.08f, 0f), new Vector3(0.09f, 0.26f, 0.09f), Wool);
+            Sphere(mara.transform, "Mara Hand L", new Vector3(-0.19f, 0.8f, 0.02f), new Vector3(0.07f, 0.09f, 0.07f), Skin);
+            Sphere(mara.transform, "Mara Hand R", new Vector3(0.19f, 0.8f, 0.02f), new Vector3(0.07f, 0.09f, 0.07f), Skin);
+
+            Cylinder(mara.transform, "Mara Neck", new Vector3(0f, 1.44f, 0f), new Vector3(0.06f, 0.05f, 0.06f), Skin);
+            Sphere(mara.transform, "Mara Head", new Vector3(0f, 1.6f, 0f), new Vector3(0.19f, 0.22f, 0.19f), Skin);
+
+            // Hair: a cap over the back of the head, and the bun.
+            Sphere(mara.transform, "Mara Hair", new Vector3(0f, 1.63f, -0.03f), new Vector3(0.2f, 0.2f, 0.2f), Hair);
+            Sphere(mara.transform, "Mara Bun", new Vector3(0f, 1.72f, -0.11f), new Vector3(0.11f, 0.1f, 0.11f), Hair);
+
+            // Heavy black glasses, in front of the eyes.
+            Box(mara.transform, "Mara Glasses L", new Vector3(-0.055f, 1.61f, 0.095f), new Vector3(0.06f, 0.04f, 0.015f), Glasses);
+            Box(mara.transform, "Mara Glasses R", new Vector3(0.055f, 1.61f, 0.095f), new Vector3(0.06f, 0.04f, 0.015f), Glasses);
+            Box(mara.transform, "Mara Glasses Bridge", new Vector3(0f, 1.61f, 0.095f), new Vector3(0.03f, 0.01f, 0.015f), Glasses);
+        }
+
+        private static void BootLeg(Transform root, float x, string name)
+        {
+            Cylinder(root, name, new Vector3(x, 0.24f, 0f), new Vector3(0.11f, 0.24f, 0.11f), Boot);
+            Box(root, name + " Strap", new Vector3(x, 0.34f, 0.01f), new Vector3(0.115f, 0.03f, 0.115f), Junction);
+        }
+
+        private static void Cylinder(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface)
+        {
+            Primitive(parent, name, position, scale, surface, PrimitiveType.Cylinder);
+        }
+
+        private static void Sphere(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface)
+        {
+            Primitive(parent, name, position, scale, surface, PrimitiveType.Sphere);
+        }
+
+        private static void Primitive(Transform parent, string name, Vector3 position, Vector3 scale, Surface surface, PrimitiveType type)
+        {
+            var part = GameObject.CreatePrimitive(type);
+            part.name = name;
+            part.transform.SetParent(parent, false);
+            part.transform.localPosition = position;
+            part.transform.localScale = scale;
+            Paint(part, surface);
         }
 
         private static void BuildDamage(Transform root)
@@ -202,8 +258,6 @@ namespace Safehouse.Workshop.EditorTools
             // walk from the doorway to the bench: rubble under its own hole, not scattered
             // across the floor for no reason.
 
-            // ---- the hole in the north wall is in BuildRoom; this is what came out of it.
-            // Big pieces nearest the wall, smaller ones further away, all at angles.
             var rubble = new[]
             {
                 new Vector3(1.6f, 0.16f, 3.72f),
@@ -228,9 +282,7 @@ namespace Safehouse.Workshop.EditorTools
             Box(root, "Fallen Plaster", new Vector3(1.5f, 0.05f, 3.45f), new Vector3(0.7f, 0.04f, 0.5f), Wall,
                 new Vector3(0f, 14f, 6f));
 
-            // ---- a patch over an older hole: raised, newer plaster, screwed down.
-            // It reads as applied because it stands proud of the wall, it is a different
-            // colour, and it has a seam and screws.
+            // A patch over an older hole: raised, newer plaster, screwed at the corners.
             var patchCentre = new Vector3(-2.1f, 1.45f, 3.95f);
             Box(root, "Patch Seam", patchCentre, new Vector3(1.08f, 1.12f, 0.02f), Seam);
             Box(root, "Plaster Patch", patchCentre - new Vector3(0f, 0f, 0.012f), new Vector3(0.96f, 1f, 0.03f),
@@ -241,30 +293,27 @@ namespace Safehouse.Workshop.EditorTools
             Box(root, "Patch Screw", patchCentre + new Vector3(-0.4f, -0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
             Box(root, "Patch Screw", patchCentre + new Vector3(0.4f, -0.42f, -0.04f), new Vector3(0.04f, 0.04f, 0.02f), Cable);
 
-            // ---- cable run along the east wall: grey, thin, with brackets and a junction box.
+            // Cable run along the east wall: grey, thin, with brackets and a junction box.
             Box(root, "Cable Run", new Vector3(3.9f, 1.5f, 0.7f), new Vector3(0.035f, 2.4f, 0.035f), Cable);
             Box(root, "Cable Bracket", new Vector3(3.88f, 2.3f, 0.7f), new Vector3(0.09f, 0.05f, 0.09f), Junction);
             Box(root, "Cable Bracket", new Vector3(3.88f, 1.2f, 0.7f), new Vector3(0.09f, 0.05f, 0.09f), Junction);
             Box(root, "Junction Box", new Vector3(3.86f, 2.62f, 0.7f), new Vector3(0.12f, 0.18f, 0.14f), Junction);
 
-            // ---- a shelf that came down and has never been put back.
+            // A shelf that came down and has never been put back.
             Box(root, "Fallen Shelf", new Vector3(-3.3f, 0.18f, 2.9f), new Vector3(0.22f, 1.2f, 0.04f), Patch,
                 new Vector3(0f, 0f, 78f));
 
-            // ---- a tarp tied over something too big to move.
+            // A tarp tied over something too big to move.
             Box(root, "Tarp", new Vector3(-2.7f, 0.45f, -2.2f), new Vector3(1.3f, 0.9f, 1f), Tarp, new Vector3(0f, 12f, 0f));
             Box(root, "Tarp Rope", new Vector3(-2.7f, 0.75f, -2.2f), new Vector3(1.34f, 0.04f, 1.04f), Junction);
         }
 
         private static void BuildProps(Transform root)
         {
-            // Nothing here is within reach of the player's walk from the door to the
-            // bench: a prop that blocks the approach would break the slice.
             var shelf = new Surface(Hex("33383f"), 0.6f, 0.28f);
             var board = new Surface(Hex("e8ebf0"), 0f, 0.15f, false);
             var tray = new Surface(Hex("2b3037"), 0.5f, 0.3f);
 
-            // Ceiling fixture, so the light has somewhere to come from.
             // A work lamp hanging on its own cable: this room is being repaired, not fitted out.
             Box(root, "Lamp Cable", new Vector3(0f, 2.78f, 1.6f), new Vector3(0.02f, 0.44f, 0.02f), Cable);
             Box(root, "Lamp Shade", new Vector3(0f, 2.52f, 1.6f), new Vector3(0.26f, 0.16f, 0.26f), LampShade);

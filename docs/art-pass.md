@@ -55,7 +55,7 @@ Every number is metres, and the bench is deliberately the one already in the sce
 | Monitor | 0.55 × 0.33 panel | `(0, 1.35, 2.55)` | On a 0.12 stand, tilted slightly |
 | Keyboard | 0.44 × 0.02 × 0.14 | `(0, 1.01, 1.55)` | Front edge of the bench |
 | Mouse | 0.06 × 0.03 × 0.10 | `(0.3, 1.01, 1.55)` | |
-| Mara | 1.7 tall, 0.5 wide | `(-1.7, 0, 1.3)` | Facing the bench, left of the player. The first attempt was 0.9 wide and stood in the view like a pill; humans are narrow |
+| Mara | **1.78 tall** (taller than the 1.6 m player eye), 0.34 wide | `(-1.7, 0, 1.3)` | Facing the bench, left of the player. The first attempt was 0.9 wide and stood in the view like a pill; humans are narrow |
 
 Player eye height stays **1.6 m**. If that number changes, everything reads wrong: the bench becomes a table or a wall.
 
